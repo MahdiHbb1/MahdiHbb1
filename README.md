@@ -18,41 +18,49 @@
 ## `neofetch`
 
 ```
-khhkbkbhowQ00OZZmm0bmpj-:",'![<;!<l!:":,,.^'''.                       mahdi@codelines
-hkkhkkkhbwQ0OOOOZQOa0qul  :i-i-)>>!!;;I:;^""`^. .  .                  ────────────────────────────────
-khkkkkhbhq0OZmmmmmk#m*rI :~-(l{}>>~<!;,:"":^..  .                     OS: ............ Kali Linux
-bbkdbkddaqZwpbka*#8&*Bn,.<~j-;]?><~>!:,,"""``"'. .  .        .'       Role: .......... Head of IT Security Division
-bbdbkdbkbwmwpkhao*%Wo#c}_[)}<-_|?ill!!,",:,"",^`... .      . .`.      Org: ........... CODELINES, UKM RIPTEK UNNES
-bddkdhohkqwqpkaao*BaQYrf)1\1?-}(\[-]<~l:,""^""",^.'.   .   ..  .      Also: .......... Lab & Teaching Assistant, CS
-ddkdkMoakpwqdkao**8Ou/\[~::;';{}[l>}|ll~~l,:^,,^``^`.' '.'.           Dev.Focus: ..... Web Development, otw Fullstack
-qdpbW&ahhpwqpahdpOmc);:'  ^`Ili[?"!>~l)\\ill::,^^",'``''''.  ..'      Study: ......... Informatics Eng., Semester 5
-ppdW@Wkkapqp00OLj)r<'     .;! .I^")[I<1|f{<;;I:``^..'''.'``'`.                         Universitas Negeri Semarang
-qp#@8*bhoqZJcf)]lI,^'.. . .'l+.   !{'  <))(1>!I,``...``'`^^'....
-w*@B8*dk*pYY)+,.. '. .     "~)!  ^;{^,^;.l)[+lIl,""`...'.......       Building: ..... FraudLens, AI fraud detection
-hB@@8hpk*pU<'`    ,l  .^ 'II>>" ` "-lIt1 :}_iiI""","^'.'.   . ..                      in production @ BMT Insan Mandiri
-&88BawZqpm_`^  .' .,I!1j}fnjf\)}1]\rt;,'_1\t}_<,,^"^^.'. .. ' '.      Research: ..... Deep learning for fabric defect
-M&8&kpmkaw~^    `?)|fnzYUYXXXUUCJCQCLvI."_}(\?i;:,,"^...'..'`.`.                      detection (undergrad thesis)
-8BB8Wop##0z_ . IrunucYL00QQQCC0QLCLLQ0x~li~;l~!;I,""^"`'.'..' '
-8B$@%Wa&%kZ-   |cxr//jvXUCLLJUcucXLwq0Y/]-l-++>l!III:",^^,^^'```      CTF.Categories: ...... pwn, web, crypto, forensics,
-B$$@B&*8BMo{  ,zcnxjjt|(rzCw0cxxuCQpW*On(/t]~<~<<i>ii>;::Il:,:::                             OSINT, RE, mobile, AD
-$$$$@&#%%#Wc  {Jzcxj){j|xc0pOYvurUCLk%bUrULf}?-~~~~<~~+<>ill!I::      Languages.Code: ...... Python, C++, JavaScript, PHP
-$$$$@&M%8WMQ+"nJUYXcvzYUXXOowwmO00q#%B#LzoJ\)}[-+_++-?-+<>ii!I;;      Languages.Human: ..... Indonesian, English, Arabic
-$$$$@W#%%M*czrnUCL00QLCJJCwWWhbmpa%$$$WQzYU)|){1}[[[-?_-+~>!l::^
-$$$$8M#B%*#pvnxYCL00QCUUYXQpkwkZC0p%$Ba00mn||(11{}{}[--??~~>i!l:      Hobby: ..... classical Arabic poetry (bilingual)
-$$$@WMo%@88#JUzXUJJUYUJzxxczUCZhZCLk8Mb0wX\t\|){11{[[-[}-~~>>I,:
-$$@@W#o%B$$$oJvuXzzzunccccXYJCQOCcZoo#wut/ft/||(){)1{[?-+~~<!!l;      Contact
-$$$8M*a%@$$@$%oQuXczccnuzJ0OOqkkomQpkpXtfff/\\|((()1{1-~~~>i!Ill      Email: ...... mahdihabibi31352@gmail.com
-$$%W#oh8@$$$@@$BYucvcXzccccYCQwoMhOZZCfffft//\\)()11}[]?-~~<i!!l      GitHub: ..... github.com/MahdiHbb1
-$B&W*akW$$BB%%%@BJnvcczXXzYJZbbabwO0ZLtfttt/\\\{))1{}[[??-+~<l>i
-B&&Mohb&$@B%%%B%$hruuuczzXYCwkmZQL0Zq0jjfttt\\|)11)}}}}[-+?-~~~i
-8WW*okd8@B%%88BB$#uxxxnnuuvXUXYJLZwpqZx/ffft/|()1{{1{[}{[~--~+~~
-WWMohbpW%%%88%%B@ounnxxxxxxvzU0qdppddZwQftjft\|)111{}?---++____~
-#*hdpwma%88WW88%8wQxnunuuuvYCZpqqpk*wJ&8kr\/t/\(11{[[---+_++??++
-&#ahhkb#@WMM#WWW*#$aCvvcccvzCOmkabwYYW$%$%dXt()))1{}[[}?_+_++_-_
-$$$$B%%$@ohbkM&&8@$$$oQzzYYUCQZqLvfL@$$$$$$$Wp0Yu/)}]}[}][]__?]_
-$B%%8&8@BwpkW@$BB$$$$$$#0cXUUYznfnb$$$$@$$$$$$$$$%MkOXj|1}??}}]]
-B8%%&&8B@&B$$$$B$$%$$$8kbaJzzcvuL8$$$$@@$$$$$$$$$$$$$$$%MdJn/)}]
-888&&%@$@$$$$$$@$$$$$WJUk$WzUUYaopW$$$$$$$$$$$$$$$@8B$$$$$$$%omY
+%hCYUYYUUUUYxrrrxnuvvCdQ<`;+I` ,I '''. '                              mahdi@codelines
+0YYYYJUUUYUJxrrrxnnun0Uv!l!;^'!>.";,"```' ...                         ────────────────────────────────
+YUYUUUUYYYJYxrrxnnnxxCnn_" ``Ii!!II::`"^"'''.'                        OS: ............ Kali Linux
+YUUUUUUUYUYYxrxxnxxxXQnv<' ,l~l~~lII;:""^`^'..                        Role: .......... Head of IT Security Division
+XYUUYUXYUYYJnnvzXXUJmOCLi.^!+_,~>Ill;,`^```'..                        Org: ........... CODELINES, UKM RIPTEK UNNES
+XXXYYXXYYYYYuvcYJCLQdOQC_;!<?!li_!;;:;"`^^^'``.             '.        Also: .......... Lab & Teaching Assistant, CS
+czXYYXYXUJUYvvcYJJCQkJnt}]_?_<<~?_!ilI:^^``'```'. .   .   .  .        Dev.Focus: ..... Web Development, otw Fullstack
+vzXXXYXYQCJYvvzYJCLQdj1[-<;:;^,+_<I>_<:lI:^^'``'.''   . .             Study: ......... Informatics Eng., Semester 5
+vccczXY00JUYvccYJXcnz)<,^. ''":I~!";!;>?]l:,^"`''`'.'....    .                         Universitas Negeri Semarang
+vvvzzXOq0YUUvcnrxf}_];.     ^:.."',-!">_}-!:,,^.'. ... .....    
+uuvccQpmCYJUuf\}_i:"'.      .:i'  .il  ^~+-_I:"^'. .....''.  .        Building: ..... FraudLens, AI fraud detection
+uvvcLppmJXJCx|_l`   `'      'I~,  ';i`:I.^+>l:,"``'.  .   .    .                      in production @ BMT Insan Mandiri
+nnnYqpdOXcYYr>'.  . '^..I"^ii>!,^,`i<,i+^;_+lI:'```'. .   .           Research: ..... Deep learning for fabric defect
+nxcOZZwUuuXX1'.    `:!<-)1)())){{{{||[^ :_-[?>;^```` .  . ....                        detection (undergrad thesis)
+uzwqpwZLYzLC|~   .i}{{)\tfftfttrrrrrjj{:':>!il:"^^`''. .. .. .. 
+X0wdwdqZQJmQx1.  !()11)|tfjjjft/\\/fxxt]>!:Il!::,"^^``'.'.......      CTF.Categories: ...... pwn, web, crypto, forensics,
+0wpwd*pqOLpwL/.  }|1{][[[{|trr\)1|fuLCn|--+<!llI;;;:;"^^",``^^`'                             OSINT, RE, mobile, AD
+qwwphkdpOQdmQc^ ;\\(1{_??])tvx\)11ffuOCj{(t]~ii!llllllI;::,:"^``      Languages.Code: ...... Python, C++, JavaScript, PHP
+ZmmphbhpO0wO0U_`-t/\|)1(\\|jJcuxjjrzQwOu(Ur]-~<i!i!i>>!lI;;:,"`'      Languages.Human: ..... Indonesian, English, Arabic
+OOwko*Wp00wO0u)1{\tfjjjftttxQOJYuzCwh*pv\//??_++~~~><i>!lI;,"`''
+Q0b#MWoZQQdZQJt)1\tjrrjt//|fuYcUnjxJ*o0uru)]?-__+++~>><>!lI;:"`^      Hobby: ..... classical Arabic poetry (bilingual)
+LOaWWapOQLkqwwc\\|////\//)1(|/fnYrtnQOCxx\][]?____+~<<~i!ll;""^^
+Cq#&hdq0LLkpdpwzt(||||))((|\tfrxnj/cCLz([[[[]??-____+<i!llI:::^^      Contact
+Z#ohhbZQCCkddqppwC)|||||)(\frruYLQuxcc/}}}[]]]?-?-_++<i!!I;:,:::      Email: ...... mahdihabibi31352@gmail.com
+qdd#kmOQCJqddqwwwpJ(((||||((\fxcJCzxxr1}}[[[]]?_-__+~~<>!ll;;;;,      GitHub: ..... github.com/MahdiHbb1
+Ob8amO0CJYkhqwmmwqoc1)((|\\/tuJXXnxrxu)}}[[[]]-_--_+~~<>iiiIlI;:
+o*kwOOQCYYapwmmZwqhC1111)((|/fjtffrucv|[}}[[]]--___++_+>!<i!!ll!
+kpmm00LJXXkwwmZZwqbC)1111111)|\fncczXvxf}}}}[?-____+<><<!iiii!ll
+wkZL0CYXccmmmZOOmmwct{111)))|txczczYUrLaC{][[]?___+~<>i!i!i<i!!l
+awQmQCUYXXww00Q0OZO0*C/)((((|tnvYUXu/UB&8*Lt]---_+~~<~>i!i!iiiii
+adkadqqmmmawJUYLZmmb&@WQt(\\\tjnvf1)m$$W%$$@hCuf([_~~~~<<>!i<>!!
+dhWkwmmZZZkOcYQphpqa#W@$8Qt|//\|1}ro$$Bh%$$$$$%#oabCut{?_<<+~<><
+w#*qmmZOOmdqwdkkhqbapo&%mX0Y|||)\U8$$$Wa%$$$$$%**ha&%%MdQXj)?~~~
+b&dOOOmwdkbkkkhhhqkaao#X|vd*x\/x*Ccp@$W&%$$$$$&*W$Wp*&@%M8%&oqXf
+dwZqbaahkdwohhaadhhaWWqfuJpWU\\C$BdfX*&%@$$$$$BW&dULph&$@&%$$$$$
+daW&B$#ko0XU0baho&*k#B8bBBdqQ0wk%$#Oqp&B$$$$$@$@Wpphddo@@&%$@8@$
+BWWB$%oaMCkdqphM8%Wah#B$@$$awM@$aamBBW8B@$$$$$@@$$8ohdh8B%@$$%B$
+Wo#$$Wo%Zd#Mohk&@B&*aa#B@@$$8*&ad0#$#W%@$$$$$$BB@$$$odoW&8$$$@@%
+#aoB@MW&CqM#oah%$@8#ahaW@@$@$$ahW8$8*8B@$$$$$$B%B@$&pak*W8$$@$B&
+#okW%W@khomp#MM@$@%Mohh*8$$%B@$$$$$##%B@$$@@$$@%B$%W&Wkko%@@$BW@
+*hdk*&$q#W#wwW%@$@%W*ahh#B$%%$$$$$%oW%B@$@@@@$$BBB%@BB#kaB@%@WB$
+hpwmbW@hWM#*dd&@$B8M*ahhaW@%8$$$$$M#&%B@@@@BB@$$%B$$B8%**B@@W%$$
+wqZZq#$#M#*oakp%B@%W*aahho%%8$$$$B*&&%BBBBBB%@@&%$$$@%%W&$%8&$@B
 ```
 
 I spend most of my time either breaking web apps and crypto challenges for CTFs, building full stack web apps end to end, or working on things that are supposed to stop other people from doing the same: fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
