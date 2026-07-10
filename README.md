@@ -3,7 +3,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:1e40af&height=210&section=header&text=Mahdi%20Habibi&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Security%20Researcher%20%C2%B7%20Pentester%20in%20training%20%C2%B7%20Builder&descAlignY=58&descSize=17&descColor=93c5fd" width="100%"/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=60A5FA&center=true&vCenter=true&width=680&lines=Head+of+IT+Security+%40+CODELINES;CTF+Player+%E2%80%94+Web+%2F+Crypto+%2F+RE+%2F+Forensics;Built+FraudLens+%E2%80%94+AI+Fraud+Detection+in+Production;Next+stop%3A+Pentesting+in+Germany+%F0%9F%87%A9%F0%9F%87%AA" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=60A5FA&center=true&vCenter=true&width=680&lines=Head+of+IT+Security+%40+CODELINES;Web+Developer%2C+otw+Fullstack;CTF+Player%3A+Web+%2F+Crypto+%2F+RE+%2F+Forensics;Built+FraudLens%3A+AI+Fraud+Detection+in+Production;Next+stop%3A+Pentesting+in+Germany+%F0%9F%87%A9%F0%9F%87%AA" alt="Typing SVG"/>
 </a>
 
 <p>
@@ -18,41 +18,42 @@
 ## `neofetch`
 
 ```
-        ████████████████████████            mahdi@codelines
-        ████████████████████████            -----------------------------
-        ████████████████████████            OS: Kali Linux
-        ██████            ██████            Role: Head of IT Security Division
-        ██████            ██████            Org: CODELINES — UKM RIPTEK UNNES
-        ██████            ██████            Also: Lab & Teaching Assistant, CS
-        ██████            ██████            Study: Informatics Eng., Sem. 5
-        ██████            ██████                   Universitas Negeri Semarang
-        ██████            ██████            
-  ████████████████████████████████████      Building: FraudLens — AI fraud detection
-  ████████████████████████████████████                in production @ BMT Insan Mandiri
-  ████████████████████████████████████      Research: Deep learning for fabric defect
-  ████████████████████████████████████                detection (undergrad thesis)
-  ████████████████    ████████████████      
-  ██████████████        ██████████████      CTF.Categories: pwn, web, crypto, forensics,
-  ██████████████        ██████████████                      OSINT, RE, mobile, AD
-  ██████████████        ██████████████      Lang.Code: Python, C++, JavaScript, PHP
-  ████████████          ██████████████      Lang.Human: Indonesian, English, Arabic
-  ████████████          ██████████████      
-  ██████████████      ████████████████      Hobby: classical Arabic poetry (bilingual)
-  ██████████████      ████████████████      
-  ████████████████  ██████████████████      Contact -
-  ████████████████  ██████████████████      Email: mahdihabibi31352@gmail.com
-  ████████████████████████████████████      GitHub: github.com/MahdiHbb1
-  ████████████████████████████████████      
-  ████████████████████████████████████      
-  ████████████████████████████████████      
-  ████████████████████████████████████      
+                                                        mahdi@codelines
+                 ....        ....                       ──────────────────────────────
+             ...                  ...                   OS: Kali Linux
+           ..                        ..                 Role: Head of IT Security Division
+         ..                            ..               Org: CODELINES (UKM RIPTEK UNNES)
+       .:                                :.             Also: Lab & Teaching Assistant, CS
+      -%#########*              +****+++++*:            Dev.Focus: Web Development, otw Fullstack
+     .-@%%%%%%%%%%+            =#**********-.           Study: Informatics Eng., Sem. 5
+    ..:%%%%%%%%###%=          -#***********. .                 Universitas Negeri Semarang
+    : :%%%%%%%%####%:        :#**********+*: ..
+   :  :%%%%%%%#######.      .******+*****+*:  :         Building: FraudLens, AI fraud detection
+   .  :%%%%##%+-%####*      ******--***+++*:  ..                  in production @ BMT Insan Mandiri
+  ..  :%%%###%+ =%####+    +#****= =*+++++*.   :        Research: Deep learning for fabric defect
+  :   :%#####%+  +###*#=  =#****+  =*++++++.   :                  detection (undergrad thesis)
+  :   :%######+   *#***#-:#*****   -*++++++.   :
+  :   :%######+   .*#**********.   -*++++++.   :        CTF.Categories: pwn, web, crypto, forensics,
+  ..  :%######+    :#*********:    -*++++++.   :                        OSINT, RE, mobile, AD
+   .  :%######+     -#*******-     -+++++++.  ..        Lang.Code: Python, C++, JavaScript, PHP
+   :  :#######+      =#*****=      -+++++++.  :         Lang.Human: Indonesian, English, Arabic
+    : :#######+       ======       -+++++=+. ..
+    ...#####*#+                    -+++++=+. :          Hobby: classical Arabic poetry (bilingual)
+     .-#####*#+                    -+++++==:.
+      :#******=                    -======+:            Contact:
+       .:                                ..             Email: mahdihabibi31352@gmail.com
+         ..                            ..               GitHub: github.com/MahdiHbb1
+           ..                        ..
+             ...                  ...
+                .....        .....
+                         .
 ```
 
-I spend most of my time either breaking web apps and crypto challenges for CTFs, or building things that are supposed to stop other people from doing the same — fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
+I spend most of my time either breaking web apps and crypto challenges for CTFs, building full stack web apps end to end, or working on things that are supposed to stop other people from doing the same: fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
 
-## Featured Build — FraudLens
+## Featured Build: FraudLens
 
-An AI-based fraud detection system I designed and built, currently running in production at **BMT Insan Mandiri**, a financial cooperative. Not a notebook demo — it processes real transaction data and flags fraud patterns for an actual institution.
+An AI based fraud detection system I designed and built, currently running in production at **BMT Insan Mandiri**, a financial cooperative. Not a notebook demo: it processes real transaction data and flags fraud patterns for an actual institution.
 
 <div align="center">
 <a href="https://github.com/MahdiHbb1/fraud-app-project"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=fraud-app-project&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="fraud-app-project"/></a>
@@ -71,7 +72,7 @@ Currently deep in a Flask/ECDSA challenge involving biased-nonce lattice attacks
 
 ## Other Builds
 
-Full-stack projects outside the security track — mostly built to actually ship, not to sit in a portfolio:
+Fullstack projects outside the security track, mostly built to actually ship, not to sit in a portfolio:
 
 <div align="center">
 <a href="https://github.com/MahdiHbb1/VetClinic-web-app"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=VetClinic-web-app&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="VetClinic-web-app"/></a>
@@ -80,10 +81,10 @@ Full-stack projects outside the security track — mostly built to actually ship
 <a href="https://github.com/MahdiHbb1/DDweb"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=DDweb&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="DDweb"/></a>
 </div>
 
-- **VetClinic-web-app** — PHP clinic management system: appointments, medical records, inventory, Dockerized deployment.
-- **barbersync** — Booking & queue management for a barbershop. Express 5 + SQLite + Tailwind/Alpine.js.
-- **JKommerce** — React/Vite e-commerce platform for batik products: cart, wishlist, filtering, reviews.
-- **DDweb** — Deployed storefront for a food & cake business with WhatsApp checkout.
+- **VetClinic-web-app**: PHP clinic management system: appointments, medical records, inventory, Dockerized deployment.
+- **barbersync**: Booking & queue management for a barbershop. Express 5 + SQLite + Tailwind/Alpine.js.
+- **JKommerce**: React/Vite e-commerce platform for batik products: cart, wishlist, filtering, reviews.
+- **DDweb**: Deployed storefront for a food & cake business with WhatsApp checkout.
 
 ## Tech & Tools
 
