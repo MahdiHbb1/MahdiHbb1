@@ -18,38 +18,41 @@
 ## `neofetch`
 
 ```
-#########*+++***+#*+                                          mahdi@codelines
-*#########*+*****#**                                          ──────────────────────────────
-******#*#****####%##                                          OS: Kali Linux
-*******##****####%+-                                          Role: Head of IT Security Division
-******###****###%#.                                           Org: CODELINES (UKM RIPTEK UNNES)
-*****#####*****=-.                                            Also: Lab & Teaching Assistant, CS
-****######*+:.                                                Dev.Focus: Web Development, otw Fullstack
-****#%####+:                                                  Study: Informatics Eng., Sem. 5
-***#%%#**#=                                                          Universitas Negeri Semarang
-**####***#:         ::::::::---.
-*#%%%##*##-     ...-=+++=====+++                              Building: FraudLens, AI fraud detection
-##%#%%#####.   ....  :-+=:..-+**-                                       in production @ BMT Insan Mandiri
-###%%%#####=  ::..    :**:..-+*#*.:-                          Research: Deep learning for fabric defect
-###%%%#####=  ---:::-:-***+++####-+-                                    detection (undergrad thesis)
-##%%%%#####=. :=+*+=--=*##*+*#%%#=-:
-##%@%%######-::-==---..-=+*+=*##*+=                           CTF.Categories: pwn, web, crypto, forensics,
-#%@%%###%%%%*=::::..:.:-==++-*##+                                             OSINT, RE, mobile, AD
-%%%%%####%%#%%*:::::.:-=+**#*+*+.                             Lang.Code: Python, C++, JavaScript, PHP
-#%%%#####%%###%*:.:::::-+*##*+*=                              Lang.Human: Indonesian, English, Arabic
-%%%####*%%#####%=...:::-+*++++*+
-%%#####*%%#####%+ ......::=+****-                             Hobby: classical Arabic poetry (bilingual)
-#%###***########+:......-+**##*+@#.
-%########%######%%+:.:::=**#*-=%@@@*-.                        Contact:
-%%%%####%#**####%@@@*-:-===: =@@@@@@@@#*+-:                   Email: mahdihabibi31352@gmail.com
-#%%#########%%%%%%%@@#+:::.:#@@@%@@@@@@@@@@%#*=-.             GitHub: github.com/MahdiHbb1
-%@#####%%%%%%%%%%%%*=*@+--*%#%@@%@@@@@@%%@%%@@@@@%*+-.
-%##%%%%%#%%%%%%%%@%+*#%#==%@%+*@@@@@@@@@@#*#%@@@@@@@@@%+
-%%@@@%%%***%%%@%%%@@@@%#%%@@@%%%@@@@@@@@@%%%%%@@@@@@@@@@
-@%@@@%@#%%%%%@@@%%%@@@@%%@@%%@@@@@@@@@@@@@@%%%@@@@@@@@@@
-%%@@%@%#%%%%%@@@%%%@@@@@@%%%@@%@@@@@@@@@@@@%%%%@@@@@@@@@
-%%%@@@%%%#%%@@@@%%%%@@@@@@@@@%%@@@@@@@@@@@@@@%%@@@@@@@@@
-%%%%@@%%%%#@@@@@%%%%%@@@@@@@@%@@@@@@@@@@@@@@@%%@@@@@@@@@
+khhkbkbhowQ00OZZmm0bmpj-:",'![<;!<l!:":,,.^'''.                       mahdi@codelines
+hkkhkkkhbwQ0OOOOZQOa0qul  :i-i-)>>!!;;I:;^""`^. .  .                  ────────────────────────────────
+khkkkkhbhq0OZmmmmmk#m*rI :~-(l{}>>~<!;,:"":^..  .                     OS: ............ Kali Linux
+bbkdbkddaqZwpbka*#8&*Bn,.<~j-;]?><~>!:,,"""``"'. .  .        .'       Role: .......... Head of IT Security Division
+bbdbkdbkbwmwpkhao*%Wo#c}_[)}<-_|?ill!!,",:,"",^`... .      . .`.      Org: ........... CODELINES, UKM RIPTEK UNNES
+bddkdhohkqwqpkaao*BaQYrf)1\1?-}(\[-]<~l:,""^""",^.'.   .   ..  .      Also: .......... Lab & Teaching Assistant, CS
+ddkdkMoakpwqdkao**8Ou/\[~::;';{}[l>}|ll~~l,:^,,^``^`.' '.'.           Dev.Focus: ..... Web Development, otw Fullstack
+qdpbW&ahhpwqpahdpOmc);:'  ^`Ili[?"!>~l)\\ill::,^^",'``''''.  ..'      Study: ......... Informatics Eng., Semester 5
+ppdW@Wkkapqp00OLj)r<'     .;! .I^")[I<1|f{<;;I:``^..'''.'``'`.                         Universitas Negeri Semarang
+qp#@8*bhoqZJcf)]lI,^'.. . .'l+.   !{'  <))(1>!I,``...``'`^^'....
+w*@B8*dk*pYY)+,.. '. .     "~)!  ^;{^,^;.l)[+lIl,""`...'.......       Building: ..... FraudLens, AI fraud detection
+hB@@8hpk*pU<'`    ,l  .^ 'II>>" ` "-lIt1 :}_iiI""","^'.'.   . ..                      in production @ BMT Insan Mandiri
+&88BawZqpm_`^  .' .,I!1j}fnjf\)}1]\rt;,'_1\t}_<,,^"^^.'. .. ' '.      Research: ..... Deep learning for fabric defect
+M&8&kpmkaw~^    `?)|fnzYUYXXXUUCJCQCLvI."_}(\?i;:,,"^...'..'`.`.                      detection (undergrad thesis)
+8BB8Wop##0z_ . IrunucYL00QQQCC0QLCLLQ0x~li~;l~!;I,""^"`'.'..' '
+8B$@%Wa&%kZ-   |cxr//jvXUCLLJUcucXLwq0Y/]-l-++>l!III:",^^,^^'```      CTF.Categories: ...... pwn, web, crypto, forensics,
+B$$@B&*8BMo{  ,zcnxjjt|(rzCw0cxxuCQpW*On(/t]~<~<<i>ii>;::Il:,:::                             OSINT, RE, mobile, AD
+$$$$@&#%%#Wc  {Jzcxj){j|xc0pOYvurUCLk%bUrULf}?-~~~~<~~+<>ill!I::      Languages.Code: ...... Python, C++, JavaScript, PHP
+$$$$@&M%8WMQ+"nJUYXcvzYUXXOowwmO00q#%B#LzoJ\)}[-+_++-?-+<>ii!I;;      Languages.Human: ..... Indonesian, English, Arabic
+$$$$@W#%%M*czrnUCL00QLCJJCwWWhbmpa%$$$WQzYU)|){1}[[[-?_-+~>!l::^
+$$$$8M#B%*#pvnxYCL00QCUUYXQpkwkZC0p%$Ba00mn||(11{}{}[--??~~>i!l:      Hobby: ..... classical Arabic poetry (bilingual)
+$$$@WMo%@88#JUzXUJJUYUJzxxczUCZhZCLk8Mb0wX\t\|){11{[[-[}-~~>>I,:
+$$@@W#o%B$$$oJvuXzzzunccccXYJCQOCcZoo#wut/ft/||(){)1{[?-+~~<!!l;      Contact
+$$$8M*a%@$$@$%oQuXczccnuzJ0OOqkkomQpkpXtfff/\\|((()1{1-~~~>i!Ill      Email: ...... mahdihabibi31352@gmail.com
+$$%W#oh8@$$$@@$BYucvcXzccccYCQwoMhOZZCfffft//\\)()11}[]?-~~<i!!l      GitHub: ..... github.com/MahdiHbb1
+$B&W*akW$$BB%%%@BJnvcczXXzYJZbbabwO0ZLtfttt/\\\{))1{}[[??-+~<l>i
+B&&Mohb&$@B%%%B%$hruuuczzXYCwkmZQL0Zq0jjfttt\\|)11)}}}}[-+?-~~~i
+8WW*okd8@B%%88BB$#uxxxnnuuvXUXYJLZwpqZx/ffft/|()1{{1{[}{[~--~+~~
+WWMohbpW%%%88%%B@ounnxxxxxxvzU0qdppddZwQftjft\|)111{}?---++____~
+#*hdpwma%88WW88%8wQxnunuuuvYCZpqqpk*wJ&8kr\/t/\(11{[[---+_++??++
+&#ahhkb#@WMM#WWW*#$aCvvcccvzCOmkabwYYW$%$%dXt()))1{}[[}?_+_++_-_
+$$$$B%%$@ohbkM&&8@$$$oQzzYYUCQZqLvfL@$$$$$$$Wp0Yu/)}]}[}][]__?]_
+$B%%8&8@BwpkW@$BB$$$$$$#0cXUUYznfnb$$$$@$$$$$$$$$%MkOXj|1}??}}]]
+B8%%&&8B@&B$$$$B$$%$$$8kbaJzzcvuL8$$$$@@$$$$$$$$$$$$$$$%MdJn/)}]
+888&&%@$@$$$$$$@$$$$$WJUk$WzUUYaopW$$$$$$$$$$$$$$$@8B$$$$$$$%omY
 ```
 
 I spend most of my time either breaking web apps and crypto challenges for CTFs, building full stack web apps end to end, or working on things that are supposed to stop other people from doing the same: fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
