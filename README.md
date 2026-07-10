@@ -18,35 +18,38 @@
 ## `neofetch`
 
 ```
-                                                        mahdi@codelines
-                 ....        ....                       ──────────────────────────────
-             ...                  ...                   OS: Kali Linux
-           ..                        ..                 Role: Head of IT Security Division
-         ..                            ..               Org: CODELINES (UKM RIPTEK UNNES)
-       .:                                :.             Also: Lab & Teaching Assistant, CS
-      -%#########*              +****+++++*:            Dev.Focus: Web Development, otw Fullstack
-     .-@%%%%%%%%%%+            =#**********-.           Study: Informatics Eng., Sem. 5
-    ..:%%%%%%%%###%=          -#***********. .                 Universitas Negeri Semarang
-    : :%%%%%%%%####%:        :#**********+*: ..
-   :  :%%%%%%%#######.      .******+*****+*:  :         Building: FraudLens, AI fraud detection
-   .  :%%%%##%+-%####*      ******--***+++*:  ..                  in production @ BMT Insan Mandiri
-  ..  :%%%###%+ =%####+    +#****= =*+++++*.   :        Research: Deep learning for fabric defect
-  :   :%#####%+  +###*#=  =#****+  =*++++++.   :                  detection (undergrad thesis)
-  :   :%######+   *#***#-:#*****   -*++++++.   :
-  :   :%######+   .*#**********.   -*++++++.   :        CTF.Categories: pwn, web, crypto, forensics,
-  ..  :%######+    :#*********:    -*++++++.   :                        OSINT, RE, mobile, AD
-   .  :%######+     -#*******-     -+++++++.  ..        Lang.Code: Python, C++, JavaScript, PHP
-   :  :#######+      =#*****=      -+++++++.  :         Lang.Human: Indonesian, English, Arabic
-    : :#######+       ======       -+++++=+. ..
-    ...#####*#+                    -+++++=+. :          Hobby: classical Arabic poetry (bilingual)
-     .-#####*#+                    -+++++==:.
-      :#******=                    -======+:            Contact:
-       .:                                ..             Email: mahdihabibi31352@gmail.com
-         ..                            ..               GitHub: github.com/MahdiHbb1
-           ..                        ..
-             ...                  ...
-                .....        .....
-                         .
+#########*+++***+#*+                                          mahdi@codelines
+*#########*+*****#**                                          ──────────────────────────────
+******#*#****####%##                                          OS: Kali Linux
+*******##****####%+-                                          Role: Head of IT Security Division
+******###****###%#.                                           Org: CODELINES (UKM RIPTEK UNNES)
+*****#####*****=-.                                            Also: Lab & Teaching Assistant, CS
+****######*+:.                                                Dev.Focus: Web Development, otw Fullstack
+****#%####+:                                                  Study: Informatics Eng., Sem. 5
+***#%%#**#=                                                          Universitas Negeri Semarang
+**####***#:         ::::::::---.
+*#%%%##*##-     ...-=+++=====+++                              Building: FraudLens, AI fraud detection
+##%#%%#####.   ....  :-+=:..-+**-                                       in production @ BMT Insan Mandiri
+###%%%#####=  ::..    :**:..-+*#*.:-                          Research: Deep learning for fabric defect
+###%%%#####=  ---:::-:-***+++####-+-                                    detection (undergrad thesis)
+##%%%%#####=. :=+*+=--=*##*+*#%%#=-:
+##%@%%######-::-==---..-=+*+=*##*+=                           CTF.Categories: pwn, web, crypto, forensics,
+#%@%%###%%%%*=::::..:.:-==++-*##+                                             OSINT, RE, mobile, AD
+%%%%%####%%#%%*:::::.:-=+**#*+*+.                             Lang.Code: Python, C++, JavaScript, PHP
+#%%%#####%%###%*:.:::::-+*##*+*=                              Lang.Human: Indonesian, English, Arabic
+%%%####*%%#####%=...:::-+*++++*+
+%%#####*%%#####%+ ......::=+****-                             Hobby: classical Arabic poetry (bilingual)
+#%###***########+:......-+**##*+@#.
+%########%######%%+:.:::=**#*-=%@@@*-.                        Contact:
+%%%%####%#**####%@@@*-:-===: =@@@@@@@@#*+-:                   Email: mahdihabibi31352@gmail.com
+#%%#########%%%%%%%@@#+:::.:#@@@%@@@@@@@@@@%#*=-.             GitHub: github.com/MahdiHbb1
+%@#####%%%%%%%%%%%%*=*@+--*%#%@@%@@@@@@%%@%%@@@@@%*+-.
+%##%%%%%#%%%%%%%%@%+*#%#==%@%+*@@@@@@@@@@#*#%@@@@@@@@@%+
+%%@@@%%%***%%%@%%%@@@@%#%%@@@%%%@@@@@@@@@%%%%%@@@@@@@@@@
+@%@@@%@#%%%%%@@@%%%@@@@%%@@%%@@@@@@@@@@@@@@%%%@@@@@@@@@@
+%%@@%@%#%%%%%@@@%%%@@@@@@%%%@@%@@@@@@@@@@@@%%%%@@@@@@@@@
+%%%@@@%%%#%%@@@@%%%%@@@@@@@@@%%@@@@@@@@@@@@@@%%@@@@@@@@@
+%%%%@@%%%%#@@@@@%%%%%@@@@@@@@%@@@@@@@@@@@@@@@%%@@@@@@@@@
 ```
 
 I spend most of my time either breaking web apps and crypto challenges for CTFs, building full stack web apps end to end, or working on things that are supposed to stop other people from doing the same: fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
