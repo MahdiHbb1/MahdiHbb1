@@ -36,7 +36,7 @@
 %###**#####=....:==+**.                    CTF.Categories: ...... pwn, web, crypto, forensics,
 ##****#####+....:=***+%=                                          OSINT, RE, mobile, AD
 ####*##**####=:::=*=-%@@%+:.               Languages.Code: ...... Python, C++, JavaScript, PHP
-#%#####*###%%@#=::.-@@@%@@@%%*+-:          Languages.Human: ..... Indonesian, English, Arabic
+#%#####*###%%@#=::.-@@@%@@@%%*+-:          Languages.Human: ..... Indonesian, English, Arabic, France, Germany
 %#######%##%%*+#+-##%@%@@@@%%#%%%%#+-
 #%%%##*#%%%%%#%%#*@@##%@@@@@###%@%@@@      Hobby: ..... classical Arabic poetry (bilingual)
 %%@%%#%#%%%%%@@@%%%#@%%@@@@@@@%%%@@@@
