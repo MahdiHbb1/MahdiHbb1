@@ -20,7 +20,7 @@
 ```
 %******++++*#+                             mahdi@codelines
 *******+++++*=                             ────────────────────────────────
-*******+****#+                             OS: ............ Kali Linux
+*******+****#+                             OS: ............ Kali Linux, Windows
 ***********#*=                             Role: .......... Head of IT Security Division
 ***********#-                              Org: ........... CODELINES, UKM RIPTEK UNNES
 ****#***+=:                                Also: .......... Lab & Teaching Assistant, CS
@@ -36,9 +36,9 @@
 %###**#####=....:==+**.                    CTF.Categories: ...... pwn, web, crypto, forensics,
 ##****#####+....:=***+%=                                          OSINT, RE, mobile, AD
 ####*##**####=:::=*=-%@@%+:.               Languages.Code: ...... Python, C++, JavaScript, PHP
-#%#####*###%%@#=::.-@@@%@@@%%*+-:          Languages.Human: ..... Indonesian, English, Arabic, France, Germany
+#%#####*###%%@#=::.-@@@%@@@%%*+-:          Languages.Human: ..... Indonesian, English
 %#######%##%%*+#+-##%@%@@@@%%#%%%%#+-
-#%%%##*#%%%%%#%%#*@@##%@@@@@###%@%@@@      Hobby: ..... classical Arabic poetry (bilingual)
+#%%%##*#%%%%%#%%#*@@##%@@@@@###%@%@@@      Hobby: ..... reading classical Arabic poetry (bilingual)
 %%@%%#%#%%%%%@@@%%%#@%%@@@@@@@%%%@@@@
 %%@%%#%%%@%%%%@@@%%@%%@@@@@%@@%#%@@@@      Contact
 %#%@%%#%%@%%%%%@@@@@%%@@@@@@@@%%%@@@@      Email: ...... mahdihabibi31352@gmail.com
