@@ -422,12 +422,20 @@ def render_hero(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], s
 
 def render_metrics(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"metrics-{suffix}"
-    items = [
-        (f"{data['public_repos']:02d}", "PUBLIC REPOSITORIES"),
-        (f"{data['live_deployed_apps']:02d}", "LIVE DEPLOYED APPS"),
-        ("BRIN", "RESEARCH INTERN"),
-        (f"{data['ctf_count']:02d}", "CTF COMPETITIONS"),
-    ]
+    if data["has_contributions"] and data["total_contributions"] is not None:
+        items = [
+            (f"{data['total_contributions']:,}", "CONTRIBUTIONS (12M)"),
+            (f"{data['public_repos']:02d}", "PUBLIC REPOSITORIES"),
+            (f"{data['live_deployed_apps']:02d}", "LIVE DEPLOYED APPS"),
+            ("BRIN", "RESEARCH INTERN"),
+        ]
+    else:
+        items = [
+            (f"{data['public_repos']:02d}", "PUBLIC REPOSITORIES"),
+            (f"{data['live_deployed_apps']:02d}", "LIVE DEPLOYED APPS"),
+            ("BRIN", "RESEARCH INTERN"),
+            (f"{data['ctf_count']:02d}", "CTF COMPETITIONS"),
+        ]
     cols = []
     for i, (num, lbl) in enumerate(items):
         cx = 110 + i * 220

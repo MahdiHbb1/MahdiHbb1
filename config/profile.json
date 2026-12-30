@@ -3,16 +3,16 @@
   "first_name": "Mahdi",
   "last_name": "Habibi",
   "masthead_left": "MAHDI HABIBI / @MAHDIHBB1",
-  "masthead_right": "RESEARCH INTERN · BRIN · ID",
-  "eyebrow": "AI & ML RESEARCHER · SYSTEMS & SECURITY",
+  "masthead_right": "REMOTE-READY · UTC+7 (EU/APAC)",
+  "eyebrow": "APPLIED AI & ML RESEARCHER · SYSTEMS & SECURITY ENGINEER",
   "facts": [
     ["CURRENT", "Research Intern · BRIN"],
-    ["RESEARCH", "CNN · Agentic AI · Hybrid RAG"],
-    ["SHIPPED", "FraudLens · VaultMark · JKommerce"],
-    ["PREVIOUS", "Head of IT Sec · CODELINES"]
+    ["FOCUS", "Applied AI, CV & Hybrid RAG"],
+    ["PRODUCTION", "FraudLens (BMT) · VaultMark"],
+    ["REMOTE", "UTC+7 · Async-First · EN / ID"]
   ],
-  "location_line": "Semarang, Indonesia · Open to AI & Security roles",
-  "off_duty_line": "Classical Arabic poetry off-duty",
+  "location_line": "Open to Remote AI/ML, Applied AI & Security Engineering roles",
+  "off_duty_line": "Prev. Head of IT Sec @ CODELINES · Arabic poetry",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mahdihabibi19/" },
     { "label": "Portfolio", "url": "https://mahdihabibi.vercel.app" },
@@ -58,7 +58,7 @@
       "desc1": "Dual-branch CNN (Sobel edge + RGB) for fabric",
       "desc2": "defect detection evaluated on AITEX dataset.",
       "stack": "Python · TensorFlow · Dual-Branch CNN",
-      "url": "https://github.com/MahdiHbb1/fabric-cnn"
+      "url": "https://github.com/MahdiHbb1/fabric-defect-cnn-dual-branch-cnn"
     },
     {
       "slug": "card-signalrewind",
