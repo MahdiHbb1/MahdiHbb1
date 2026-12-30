@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate self-contained Brushed Silver Monochrome SVGs for MahdiHbb1 profile README.
 
+Typography: Unified IBM Plex Sans + IBM Plex Mono (SIL-OFL Latin WOFF2 embedded).
+Strict size scale: 12 / 14 / 20 / 24 / 34 / 56 px (zero sub-12px text).
 Zero third-party Python dependencies (standard library only).
-Uses GitHub GraphQL API when GH_STATS_TOKEN / GITHUB_TOKEN is available,
-falling back cleanly to public REST API when running unauthenticated locally.
 """
 
 from __future__ import annotations
@@ -13,7 +13,6 @@ import datetime as dt
 import json
 import math
 import os
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -24,11 +23,10 @@ CONFIG_PATH = ROOT / "config" / "profile.json"
 FONT_DIR = ROOT / "assets" / "fonts"
 OUT_DIR = ROOT / "assets" / "generated"
 
-USER_AGENT = "MahdiHbb1-Profile-Generator/1.0"
+USER_AGENT = "MahdiHbb1-Profile-Generator/2.0"
 
-SERIF = "'Instrument Serif', Georgia, 'Palatino Linotype', 'Book Antiqua', serif"
-SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+SANS = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 # W3C WCAG AA/AAA calibrated Brushed Silver & Pure Monochrome palettes
 THEMES: dict[str, dict[str, Any]] = {
@@ -77,12 +75,9 @@ THEMES: dict[str, dict[str, Any]] = {
 }
 
 FONT_SPECS = {
-    "serif": ("Instrument Serif", "normal", "400", "instrument-serif-400.woff2"),
-    "serif_i": ("Instrument Serif", "italic", "400", "instrument-serif-400i.woff2"),
-    "sans": ("Plus Jakarta Sans", "normal", "400", "plus-jakarta-sans-400.woff2"),
-    "sans_b": ("Plus Jakarta Sans", "normal", "600", "plus-jakarta-sans-600.woff2"),
-    "mono": ("JetBrains Mono", "normal", "400", "jetbrains-mono-400.woff2"),
-    "mono_b": ("JetBrains Mono", "normal", "600", "jetbrains-mono-600.woff2"),
+    "sans": ("IBM Plex Sans", "normal", "400 700", "ibm-plex-sans-latin.woff2"),
+    "mono": ("IBM Plex Mono", "normal", "400", "ibm-plex-mono-400.woff2"),
+    "mono_m": ("IBM Plex Mono", "normal", "500", "ibm-plex-mono-500.woff2"),
 }
 
 
@@ -147,7 +142,6 @@ def http_json(url: str, method: str = "GET", headers: dict[str, str] | None = No
 
 
 def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int, int, int, str]:
-    """Return (active_days, current_streak, best_streak, busiest_count, busiest_date)."""
     active_days = 0
     best_streak = 0
     run = 0
@@ -168,7 +162,6 @@ def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int, int, int, str
             busiest_count = cnt
             busiest_date = date_str
 
-    # Current streak: allow today to be 0 if user has not pushed yet today
     current_streak = 0
     idx = len(days) - 1
     if idx >= 0 and int(days[idx].get("contributionCount", 0)) == 0:
@@ -194,7 +187,6 @@ def group_languages_from_bytes(edges_list: list[dict[str, Any]]) -> tuple[list[d
     if not totals:
         return [], "BYTE-EXACT"
 
-    # Bucket nicely into max 4 clean monochrome entries
     grouped: dict[str, int] = {}
     for name, size in totals.items():
         if name in ("Python", "Jupyter Notebook"):
@@ -213,10 +205,10 @@ def group_languages_from_bytes(edges_list: list[dict[str, Any]]) -> tuple[list[d
     for label, sz in ranked:
         pct = round((sz / grand) * 100.0, 1)
         out.append({"name": label, "note": f"{pct:.1f}%", "pct": pct})
-    return out, "BYTE-EXACT · GRAPHQL"
+    return out, "BYTE-EXACT"
 
 
-def group_languages_from_repos(repos: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], str, int]:
+def group_languages_from_repos(repos: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], str]:
     non_fork = [r for r in repos if not r.get("fork")]
     buckets: dict[str, int] = {}
     coded = 0
@@ -226,24 +218,24 @@ def group_languages_from_repos(repos: list[dict[str, Any]]) -> tuple[list[dict[s
             continue
         coded += 1
         if lang in ("Python", "Jupyter Notebook"):
-            key = "Python & Notebooks (AI/ML)"
+            key = "Python & Notebooks"
         elif lang in ("JavaScript", "TypeScript"):
-            key = "JavaScript & TypeScript"
+            key = "TypeScript & JS"
         elif lang in ("Go", "PHP"):
             key = "Go & PHP"
         else:
-            key = "Web / UI (Astro, CSS, HTML, EJS)"
+            key = "Web & Markup"
         buckets[key] = buckets.get(key, 0) + 1
 
     if coded == 0:
-        return [], "NO DATA", 0
+        return [], "NO DATA"
 
     ranked = sorted(buckets.items(), key=lambda kv: kv[1], reverse=True)
     out = []
     for label, cnt in ranked:
         pct = round((cnt / coded) * 100.0, 1)
         out.append({"name": label, "note": f"{cnt} · {pct:.1f}%", "pct": pct})
-    return out, f"{coded} CODE REPOS", coded
+    return out, f"{coded} REPOS"
 
 
 def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
@@ -267,17 +259,16 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
         "weeks": [],
         "days": [],
         "langs": [
-            {"name": "Python & Notebooks (AI/ML)", "note": "9 · 37.5%", "pct": 37.5},
-            {"name": "JavaScript & TypeScript", "note": "8 · 33.3%", "pct": 33.3},
-            {"name": "Web / UI (Astro, CSS, HTML, EJS)", "note": "5 · 20.8%", "pct": 20.8},
+            {"name": "Python & Notebooks", "note": "9 · 37.5%", "pct": 37.5},
+            {"name": "TypeScript & JS", "note": "8 · 33.3%", "pct": 33.3},
+            {"name": "Web & Markup", "note": "5 · 20.8%", "pct": 20.8},
             {"name": "Go & PHP", "note": "2 · 8.3%", "pct": 8.3},
         ],
-        "langs_subtitle": "24 CODE REPOS",
-        "langs_footnote": "Byte-exact ratio fills automatically on first Actions run.",
+        "langs_subtitle": "24 REPOS",
+        "langs_footnote": "Synced daily via GitHub GraphQL.",
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC"),
     }
 
-    # 1. Try authenticated GraphQL API (runs in GitHub Actions)
     if token:
         query = """
         query($login: String!) {
@@ -331,7 +322,7 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
                 if langs:
                     data["langs"] = langs
                     data["langs_subtitle"] = lsub
-                    data["langs_footnote"] = "Byte-exact language ratio across public non-fork repos."
+                    data["langs_footnote"] = "Byte-exact across public non-fork repos."
 
                 cc = user["contributionsCollection"]
                 cal = cc["contributionCalendar"]
@@ -355,14 +346,13 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
         except Exception as exc:
             print(f"[graphql] Warning: {exc} (falling back to public REST)")
 
-    # 2. Public unauthenticated REST fallback (local dry runs)
     try:
         user_info = http_json(f"https://api.github.com/users/{username}")
         repos = http_json(f"https://api.github.com/users/{username}/repos?per_page=100")
         data["source"] = "rest"
         data["public_repos"] = int(user_info.get("public_repos", data["public_repos"]))
         if isinstance(repos, list) and repos:
-            langs, lsub, _ = group_languages_from_repos(repos)
+            langs, lsub = group_languages_from_repos(repos)
             if langs:
                 data["langs"] = langs
                 data["langs_subtitle"] = lsub
@@ -374,7 +364,6 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def deterministic_preview_grid(weeks_count: int = 34) -> list[list[int]]:
-    """Neutral architectural wave used strictly when GraphQL token is absent locally."""
     grid: list[list[int]] = []
     for w in range(weeks_count):
         col: list[int] = []
@@ -386,36 +375,35 @@ def deterministic_preview_grid(weeks_count: int = 34) -> list[list[int]]:
     return grid
 
 
-# ---------------- SVG RENDERERS ----------------
+# ---------------- SVG RENDERERS (STRICT SCALE: 12 / 14 / 20 / 24 / 34 / 56) ----------------
 
 def render_hero(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"hero-{suffix}"
-    h = 316
-    facts = cfg["facts"]
-    fact_w = 205
+    h = 324
+    fact_xs = [34, 224, 466, 672]
     fact_svg = "".join(
-        f'<text x="{34 + i * fact_w}" y="202" fill="{t["micro"]}" font-size="9.6" letter-spacing="0.12em" font-family="{MONO}">{x(lbl)}</text>'
-        f'<text x="{34 + i * fact_w}" y="223" fill="{t["text"]}" font-size="11.6" font-family="{SANS}">{x(val)}</text>'
-        for i, (lbl, val) in enumerate(facts)
+        f'<text x="{fact_xs[i]}" y="204" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">{x(lbl)}</text>'
+        f'<text x="{fact_xs[i]}" y="230" fill="{t["text"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(val)}</text>'
+        for i, (lbl, val) in enumerate(cfg["facts"])
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{h}" viewBox="0 0 880 {h}" role="img" aria-label="Mahdi Habibi profile hero">'
-        f"{font_style_block(fonts, ['serif', 'serif_i', 'sans', 'mono', 'mono_b'])}"
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
         f'<rect x="1" y="1" width="878" height="{h - 2}" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="16" y1="1.5" x2="864" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.3"/>'
-        f'<text x="34" y="31" fill="{t["text"]}" font-size="10.2" font-weight="600" letter-spacing="0.16em" font-family="{MONO}">{x(cfg["masthead_left"])}</text>'
-        f'<text x="846" y="31" text-anchor="end" fill="{t["muted"]}" font-size="10.2" letter-spacing="0.12em" font-family="{MONO}">{x(cfg["masthead_right"])}</text>'
-        f'<line x1="34" y1="43" x2="846" y2="43" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<text x="34" y="82" fill="{t["micro"]}" font-size="10.2" font-weight="600" letter-spacing="0.18em" font-family="{SANS}">{x(cfg["eyebrow"])}</text>'
-        f'<text x="34" y="150" fill="{t["text"]}" font-size="78" font-weight="400" letter-spacing="-0.02em" font-family="{SERIF}">'
-        f'{x(cfg["first_name"])} <tspan font-style="italic" fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
-        f'<line x1="34" y1="170" x2="846" y2="170" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<line x1="34" y1="170" x2="122" y2="170" stroke="url(#foil-{k})" stroke-width="1.8"/>'
+        f'<text x="34" y="34" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.1em" font-family="{MONO}">{x(cfg["masthead_left"])}</text>'
+        f'<text x="846" y="34" text-anchor="end" fill="{t["muted"]}" font-size="12" font-weight="400" letter-spacing="0.06em" font-family="{MONO}">{x(cfg["masthead_right"])}</text>'
+        f'<line x1="34" y1="48" x2="846" y2="48" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="34" y="84" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.1em" font-family="{MONO}">{x(cfg["eyebrow"])}</text>'
+        f'<text x="34" y="148" fill="{t["text"]}" font-size="56" font-weight="600" letter-spacing="-0.03em" font-family="{SANS}">'
+        f'{x(cfg["first_name"])} <tspan fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
+        f'<line x1="34" y1="172" x2="846" y2="172" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<line x1="34" y1="172" x2="128" y2="172" stroke="url(#foil-{k})" stroke-width="1.8"/>'
         f"{fact_svg}"
-        f'<line x1="34" y1="{h - 46}" x2="846" y2="{h - 46}" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<text x="34" y="{h - 24}" fill="{t["muted"]}" font-size="10.5" font-family="{MONO}">{x(cfg["location_line"])}</text>'
-        f'<text x="846" y="{h - 24}" text-anchor="end" fill="{t["micro"]}" font-size="10" font-family="{MONO}">{x(cfg["off_duty_line"])}</text>'
+        f'<line x1="34" y1="268" x2="846" y2="268" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="34" y="298" fill="{t["muted"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(cfg["location_line"])}</text>'
+        f'<text x="846" y="298" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(cfg["off_duty_line"])}</text>'
         "</svg>"
     )
 
@@ -439,19 +427,19 @@ def render_metrics(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str
     cols = []
     for i, (num, lbl) in enumerate(items):
         cx = 110 + i * 220
-        div = f'<line x1="{i * 220}" y1="18" x2="{i * 220}" y2="74" stroke="{t["border"]}" stroke-width="1"/>' if i > 0 else ""
+        div = f'<line x1="{i * 220}" y1="20" x2="{i * 220}" y2="88" stroke="{t["border"]}" stroke-width="1"/>' if i > 0 else ""
         cols.append(
             f"{div}"
-            f'<text x="{cx}" y="52" text-anchor="middle" fill="url(#foil-{k})" font-size="38" font-weight="400" font-family="{SERIF}">{x(num)}</text>'
-            f'<text x="{cx}" y="72" text-anchor="middle" fill="{t["micro"]}" font-size="9.5" letter-spacing="0.14em" font-family="{MONO}">{x(lbl)}</text>'
+            f'<text x="{cx}" y="54" text-anchor="middle" fill="url(#foil-{k})" font-size="34" font-weight="600" letter-spacing="-0.02em" font-family="{SANS}">{x(num)}</text>'
+            f'<text x="{cx}" y="80" text-anchor="middle" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.06em" font-family="{MONO}">{x(lbl)}</text>'
         )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="92" viewBox="0 0 880 92" role="img" aria-label="Key profile metrics">'
-        f"{font_style_block(fonts, ['serif', 'mono'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="108" viewBox="0 0 880 108" role="img" aria-label="Key profile metrics">'
+        f"{font_style_block(fonts, ['sans', 'mono_m'])}"
         f"{svg_defs(t, k)}"
         f'<line x1="0" y1="1" x2="880" y2="1" stroke="url(#spec-{k})" stroke-width="1.2"/>'
         f"{''.join(cols)}"
-        f'<line x1="0" y1="91" x2="880" y2="91" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<line x1="0" y1="107" x2="880" y2="107" stroke="{t["border"]}" stroke-width="1"/>'
         "</svg>"
     )
 
@@ -460,44 +448,45 @@ def render_spotlight(item: dict[str, Any], t: dict[str, Any], fonts: dict[str, s
     k = f"{item['slug']}-{suffix}"
     if item["diagram"] == "pulse":
         diagram = (
-            f'<g transform="translate(598, 28)">'
-            f'<rect x="0" y="0" width="250" height="100" rx="3" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<g transform="translate(598, 32)">'
+            f'<rect x="0" y="0" width="250" height="116" rx="4" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'<line x1="18" y1="54" x2="232" y2="54" stroke="{t["border"]}" stroke-dasharray="2 3" stroke-width="1"/>'
-            f'<path d="M18 54 L60 54 L76 42 L90 66 L108 54 L132 54 L148 18 L164 82 L180 54 L232 54" fill="none" stroke="{t["text"]}" stroke-width="1.6" stroke-linejoin="round"/>'
+            f'<path d="M18 54 L60 54 L76 42 L90 66 L108 54 L132 54 L148 18 L164 80 L180 54 L232 54" fill="none" stroke="{t["text"]}" stroke-width="1.6" stroke-linejoin="round"/>'
             f'<circle cx="148" cy="18" r="3.5" fill="{t["foilA"]}"/>'
             f'<circle cx="148" cy="18" r="8" fill="none" stroke="{t["micro"]}" stroke-width="0.9"/>'
-            f'<text x="18" y="88" fill="{t["micro"]}" font-size="9" letter-spacing="0.1em" font-family="{MONO}">{x(item["diagram_label"])}</text>'
+            f'<text x="18" y="100" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(item["diagram_label"])}</text>'
             "</g>"
         )
     else:
         diagram = (
-            f'<g transform="translate(598, 28)">'
-            f'<rect x="0" y="0" width="250" height="100" rx="3" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<g transform="translate(598, 32)">'
+            f'<rect x="0" y="0" width="250" height="116" rx="4" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'<g stroke="{t["micro"]}" stroke-width="1">'
-            f'<line x1="48" y1="34" x2="125" y2="50"/>'
-            f'<line x1="48" y1="68" x2="125" y2="50"/>'
-            f'<line x1="125" y1="50" x2="202" y2="34"/>'
-            f'<line x1="125" y1="50" x2="202" y2="68"/>'
+            f'<line x1="48" y1="32" x2="125" y2="52"/>'
+            f'<line x1="48" y1="72" x2="125" y2="52"/>'
+            f'<line x1="125" y1="52" x2="202" y2="32"/>'
+            f'<line x1="125" y1="52" x2="202" y2="72"/>'
             "</g>"
-            f'<circle cx="48" cy="34" r="6" fill="{t["cardTop"]}" stroke="{t["text"]}" stroke-width="1.2"/>'
-            f'<circle cx="48" cy="68" r="6" fill="{t["cardTop"]}" stroke="{t["muted"]}" stroke-width="1.2"/>'
-            f'<circle cx="125" cy="50" r="9" fill="{t["cardTop"]}" stroke="{t["foilA"]}" stroke-width="1.5"/>'
-            f'<circle cx="202" cy="34" r="6" fill="{t["cardTop"]}" stroke="{t["text"]}" stroke-width="1.2"/>'
-            f'<circle cx="202" cy="68" r="6" fill="{t["cardTop"]}" stroke="{t["muted"]}" stroke-width="1.2"/>'
-            f'<text x="18" y="88" fill="{t["micro"]}" font-size="9" letter-spacing="0.1em" font-family="{MONO}">{x(item["diagram_label"])}</text>'
+            f'<circle cx="48" cy="32" r="6" fill="{t["cardTop"]}" stroke="{t["text"]}" stroke-width="1.2"/>'
+            f'<circle cx="48" cy="72" r="6" fill="{t["cardTop"]}" stroke="{t["muted"]}" stroke-width="1.2"/>'
+            f'<circle cx="125" cy="52" r="9" fill="{t["cardTop"]}" stroke="{t["foilA"]}" stroke-width="1.5"/>'
+            f'<circle cx="202" cy="32" r="6" fill="{t["cardTop"]}" stroke="{t["text"]}" stroke-width="1.2"/>'
+            f'<circle cx="202" cy="72" r="6" fill="{t["cardTop"]}" stroke="{t["muted"]}" stroke-width="1.2"/>'
+            f'<text x="18" y="100" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(item["diagram_label"])}</text>'
             "</g>"
         )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="156" viewBox="0 0 880 156" role="img" aria-label="{x(item["name"])}">'
-        f"{font_style_block(fonts, ['serif', 'sans', 'mono'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-label="{x(item["name"])}">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
-        f'<rect x="1" y="1" width="878" height="154" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="878" height="178" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.2"/>'
-        f'<text x="28" y="34" fill="{t["micro"]}" font-size="9.8" letter-spacing="0.14em" font-family="{MONO}">{x(item["index"])} / {x(item["cat"])} · {x(item["tag"])}</text>'
-        f'<text x="28" y="74" fill="{t["text"]}" font-size="31" font-weight="400" font-family="{SERIF}">{x(item["name"])}</text>'
-        f'<text x="28" y="100" fill="{t["muted"]}" font-size="12.5" font-family="{SANS}">{x(item["desc"])}</text>'
-        f'<text x="28" y="128" fill="{t["text"]}" font-size="10.4" font-family="{MONO}">{x(item["stack"])}</text>'
-        f'<text x="572" y="128" text-anchor="end" fill="{t["muted"]}" font-size="12" font-family="{MONO}">&#x2197;</text>'
+        f'<text x="28" y="34" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.06em" font-family="{MONO}">{x(item["index"])} / {x(item["cat"])} · {x(item["tag"])}</text>'
+        f'<text x="28" y="72" fill="{t["text"]}" font-size="24" font-weight="600" letter-spacing="-0.015em" font-family="{SANS}">{x(item["name"])}</text>'
+        f'<text x="28" y="100" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(item["desc1"])}</text>'
+        f'<text x="28" y="122" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(item["desc2"])}</text>'
+        f'<text x="28" y="154" fill="{t["text"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(item["stack"])}</text>'
+        f'<text x="572" y="154" text-anchor="end" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{MONO}">&#x2197;</text>'
         f"{diagram}"
         "</svg>"
     )
@@ -506,19 +495,20 @@ def render_spotlight(item: dict[str, Any], t: dict[str, Any], fonts: dict[str, s
 def render_index_card(item: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"{item['slug']}-{suffix}"
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="428" height="148" viewBox="0 0 428 148" role="img" aria-label="{x(item["name"])}">'
-        f"{font_style_block(fonts, ['serif', 'sans', 'mono'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="428" height="176" viewBox="0 0 428 176" role="img" aria-label="{x(item["name"])}">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
-        f'<rect x="1" y="1" width="426" height="146" rx="5" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="426" height="174" rx="5" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="12" y1="1.5" x2="416" y2="1.5" stroke="url(#spec-{k})" stroke-width="1"/>'
-        f'<text x="22" y="28" fill="{t["micro"]}" font-size="9.6" letter-spacing="0.12em" font-family="{MONO}">{x(item["index"])} / {x(item["cat"])}</text>'
-        f'<text x="406" y="28" text-anchor="end" fill="{t["muted"]}" font-size="9.4" letter-spacing="0.08em" font-family="{MONO}">{x(item["tag"])}</text>'
-        f'<line x1="22" y1="38" x2="406" y2="38" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<text x="22" y="69" fill="{t["text"]}" font-size="23" font-weight="400" font-family="{SERIF}">{x(item["name"])}</text>'
-        f'<text x="22" y="93" fill="{t["muted"]}" font-size="11.8" font-family="{SANS}">{x(item["desc1"])}</text>'
-        f'<text x="22" y="110" fill="{t["muted"]}" font-size="11.8" font-family="{SANS}">{x(item["desc2"])}</text>'
-        f'<text x="22" y="133" fill="{t["text"]}" font-size="10.1" font-family="{MONO}">{x(item["stack"])}</text>'
-        f'<text x="406" y="133" text-anchor="end" fill="{t["muted"]}" font-size="11.5" font-family="{MONO}">&#x2197;</text>'
+        f'<text x="22" y="30" fill="{t["micro"]}" font-size="12" font-weight="500" font-family="{MONO}">{x(item["index"])} / {x(item["cat"])}</text>'
+        f'<text x="406" y="30" text-anchor="end" fill="{t["muted"]}" font-size="12" font-weight="500" font-family="{MONO}">{x(item["tag"])}</text>'
+        f'<line x1="22" y1="42" x2="406" y2="42" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="22" y="74" fill="{t["text"]}" font-size="20" font-weight="600" letter-spacing="-0.015em" font-family="{SANS}">{x(item["name"])}</text>'
+        f'<text x="22" y="101" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(item["desc1"])}</text>'
+        f'<text x="22" y="122" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(item["desc2"])}</text>'
+        f'<line x1="22" y1="138" x2="406" y2="138" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="22" y="158" fill="{t["text"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(item["stack"])}</text>'
+        f'<text x="406" y="158" text-anchor="end" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{MONO}">&#x2197;</text>'
         "</svg>"
     )
 
@@ -542,25 +532,25 @@ def render_skyline(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str
                 col.append((lv, cnt))
             grid.append(col)
         hero_stat = f"{data['total_contributions']:,}"
-        sub1 = f"{data['active_days']} active days (last 12M)"
-        sub2 = f"Busiest: {data['busiest_count']} ({data['busiest_date']})"
+        sub1 = f"{data['active_days']} active days (12M)"
+        sub2 = f"Peak: {data['busiest_count']} ({data['busiest_date']})"
     else:
         raw_lv = deterministic_preview_grid(34)
         grid = [[(lv, lv * 4) for lv in col] for col in raw_lv]
-        hero_stat = "LIVE · API"
-        sub1 = "Fills from GraphQL on first run."
-        sub2 = "(Preview wave pattern)"
+        hero_stat = "LIVE"
+        sub1 = "Synced via GitHub Actions"
+        sub2 = "(Preview pattern)"
 
     weeks_n = len(grid)
-    tile_w, tile_h = 14.2, 7.0
+    tile_w, tile_h = 14.0, 7.0
     hw, hh = tile_w * 0.46, tile_h * 0.46
     prisms = []
     max_val = max(1, max(c for col in grid for _, c in col))
     for w_idx, col in enumerate(grid):
         for d_idx, (lv, cnt) in enumerate(col):
             h = 4 if lv == 0 else min(58, max(9, 7 + round((cnt / max_val) * 48)))
-            sx = 248 + w_idx * (tile_w * 0.96) + d_idx * (tile_w * 0.52)
-            sy = 92 + d_idx * (tile_h * 0.9) + (weeks_n - w_idx) * 0.8
+            sx = 258 + w_idx * (tile_w * 0.96) + d_idx * (tile_w * 0.52)
+            sy = 100 + d_idx * (tile_h * 0.9) + (weeks_n - w_idx) * 0.8
             top = f"{sx:.1f},{sy - h:.1f} {sx + hw:.1f},{sy - h + hh:.1f} {sx:.1f},{sy - h + hh * 2:.1f} {sx - hw:.1f},{sy - h + hh:.1f}"
             left = f"{sx - hw:.1f},{sy - h + hh:.1f} {sx:.1f},{sy - h + hh * 2:.1f} {sx:.1f},{sy + hh * 2:.1f} {sx - hw:.1f},{sy + hh:.1f}"
             right = f"{sx + hw:.1f},{sy - h + hh:.1f} {sx:.1f},{sy - h + hh * 2:.1f} {sx:.1f},{sy + hh * 2:.1f} {sx + hw:.1f},{sy + hh:.1f}"
@@ -573,17 +563,17 @@ def render_skyline(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str
     prisms.sort(key=lambda p: p[0])
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="206" viewBox="0 0 880 206" role="img" aria-label="3D contribution skyline">'
-        f"{font_style_block(fonts, ['serif', 'sans', 'mono'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="226" viewBox="0 0 880 226" role="img" aria-label="3D contribution skyline">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
-        f'<rect x="1" y="1" width="878" height="204" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="878" height="224" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.2"/>'
-        f'<text x="26" y="34" fill="{t["micro"]}" font-size="9.8" letter-spacing="0.14em" font-family="{MONO}">SILVER SKYLINE · 3D</text>'
-        f'<text x="26" y="76" fill="url(#foil-{k})" font-size="34" font-weight="400" font-family="{SERIF}">{x(hero_stat)}</text>'
-        f'<text x="26" y="102" fill="{t["muted"]}" font-size="11.4" font-family="{SANS}">{x(sub1)}</text>'
-        f'<text x="26" y="121" fill="{t["micro"]}" font-size="10.1" font-family="{MONO}">{x(sub2)}</text>'
-        f'<text x="26" y="182" fill="{t["micro"]}" font-size="9.4" font-family="{MONO}">Self-hosted · GitHub GraphQL</text>'
-        f'<g transform="translate(24, 12)">{"".join(p[1] for p in prisms)}</g>'
+        f'<text x="28" y="36" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">SILVER SKYLINE · 3D</text>'
+        f'<text x="28" y="78" fill="url(#foil-{k})" font-size="34" font-weight="600" letter-spacing="-0.02em" font-family="{SANS}">{x(hero_stat)}</text>'
+        f'<text x="28" y="108" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(sub1)}</text>'
+        f'<text x="28" y="132" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(sub2)}</text>'
+        f'<text x="28" y="198" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">GitHub GraphQL · Daily</text>'
+        f'<g transform="translate(22, 16)">{"".join(p[1] for p in prisms)}</g>'
         "</svg>"
     )
 
@@ -596,9 +586,9 @@ def render_stats(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str],
         streak_val = f"{data['current_streak']}d / {data['best_streak']}d"
         live_flag = False
     else:
-        commits_val = "LIVE · API"
-        prs_val = "LIVE · API"
-        streak_val = "LIVE · API"
+        commits_val = "SYNCING"
+        prs_val = "SYNCING"
+        streak_val = "SYNCING"
         live_flag = True
 
     stats = [
@@ -610,54 +600,54 @@ def render_stats(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str],
     ]
     rows_svg = []
     for i, (lbl, val, is_pending) in enumerate(stats):
-        y = 74 + i * 26
-        div = f'<line x1="26" y1="{y + 9}" x2="398" y2="{y + 9}" stroke="{t["border"]}" stroke-opacity="0.7" stroke-width="1"/>' if i < len(stats) - 1 else ""
+        y = 82 + i * 32
+        div = f'<line x1="28" y1="{y + 11}" x2="404" y2="{y + 11}" stroke="{t["border"]}" stroke-opacity="0.7" stroke-width="1"/>' if i < len(stats) - 1 else ""
         rows_svg.append(
-            f'<text x="26" y="{y}" fill="{t["muted"]}" font-size="11.5" font-family="{SANS}">{x(lbl)}</text>'
-            f'<text x="398" y="{y}" text-anchor="end" fill="{t["micro"] if is_pending else t["text"]}" font-size="11.8" font-weight="600" font-family="{MONO}">{x(val)}</text>'
+            f'<text x="28" y="{y}" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(lbl)}</text>'
+            f'<text x="404" y="{y}" text-anchor="end" fill="{t["micro"] if is_pending else t["text"]}" font-size="14" font-weight="500" font-family="{MONO}">{x(val)}</text>'
             f"{div}"
         )
 
     langs = data["langs"][:4]
-    bx = 456.0
-    total_w = 398.0
+    bx = 460.0
+    total_w = 392.0
     bar_svg = []
     legend_svg = []
     for i, l in enumerate(langs):
-        seg_w = (456.0 + total_w - bx) if i == len(langs) - 1 else total_w * (float(l["pct"]) / 100.0)
-        bar_svg.append(f'<rect x="{bx:.1f}" y="66" width="{max(4.0, seg_w - 2.5):.1f}" height="10" fill="{t["langs"][i]}"/>')
+        seg_w = (460.0 + total_w - bx) if i == len(langs) - 1 else total_w * (float(l["pct"]) / 100.0)
+        bar_svg.append(f'<rect x="{bx:.1f}" y="70" width="{max(4.0, seg_w - 2.5):.1f}" height="12" fill="{t["langs"][i]}"/>')
         bx += seg_w
-        ly = 104 + i * 24
+        ly = 114 + i * 28
         legend_svg.append(
-            f'<rect x="456" y="{ly - 8}" width="9" height="9" fill="{t["langs"][i]}" stroke="{t["border"]}" stroke-width="0.6"/>'
-            f'<text x="474" y="{ly}" fill="{t["text"]}" font-size="11.4" font-family="{SANS}">{x(l["name"])}</text>'
-            f'<text x="854" y="{ly}" text-anchor="end" fill="{t["muted"]}" font-size="10.8" font-family="{MONO}">{x(l["note"])}</text>'
+            f'<rect x="460" y="{ly - 9}" width="10" height="10" fill="{t["langs"][i]}" stroke="{t["border"]}" stroke-width="0.6"/>'
+            f'<text x="480" y="{ly}" fill="{t["text"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(l["name"])}</text>'
+            f'<text x="852" y="{ly}" text-anchor="end" fill="{t["muted"]}" font-size="12" font-weight="500" font-family="{MONO}">{x(l["note"])}</text>'
         )
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="208" viewBox="0 0 880 208" role="img" aria-label="GitHub stats and language mix">'
-        f"{font_style_block(fonts, ['sans', 'mono', 'mono_b'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="252" viewBox="0 0 880 252" role="img" aria-label="GitHub stats and language mix">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
-        f'<rect x="1" y="1" width="878" height="206" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="878" height="250" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1"/>'
-        f'<line x1="428" y1="22" x2="428" y2="186" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<text x="26" y="34" fill="{t["text"]}" font-size="10" font-weight="600" letter-spacing="0.14em" font-family="{MONO}">GITHUB STATS</text>'
-        f'<text x="398" y="34" text-anchor="end" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">GRAPHQL · DAILY</text>'
-        f'<line x1="26" y1="45" x2="398" y2="45" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<line x1="432" y1="24" x2="432" y2="228" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="28" y="36" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">GITHUB STATS</text>'
+        f'<text x="404" y="36" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">GRAPHQL</text>'
+        f'<line x1="28" y1="48" x2="404" y2="48" stroke="{t["border"]}" stroke-width="1"/>'
         f"{''.join(rows_svg)}"
-        f'<text x="456" y="34" fill="{t["text"]}" font-size="10" font-weight="600" letter-spacing="0.14em" font-family="{MONO}">PRIMARY LANGUAGE MIX</text>'
-        f'<text x="854" y="34" text-anchor="end" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">{x(data["langs_subtitle"])}</text>'
-        f'<line x1="456" y1="45" x2="854" y2="45" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="460" y="36" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">LANGUAGE MIX</text>'
+        f'<text x="852" y="36" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(data["langs_subtitle"])}</text>'
+        f'<line x1="460" y1="48" x2="852" y2="48" stroke="{t["border"]}" stroke-width="1"/>'
         f"{''.join(bar_svg)}"
         f"{''.join(legend_svg)}"
-        f'<text x="456" y="191" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">{x(data["langs_footnote"])}</text>'
+        f'<text x="460" y="228" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(data["langs_footnote"])}</text>'
         "</svg>"
     )
 
 
 def render_activity(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"act-{suffix}"
-    x0, y0, w, h = 26.0, 56.0, 828.0, 60.0
+    x0, y0, w, h = 28.0, 58.0, 824.0, 62.0
 
     if data["has_contributions"] and data["days"]:
         recent = data["days"][-90:]
@@ -672,8 +662,6 @@ def render_activity(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, st
         for col_i, wk in enumerate(raw_weeks):
             days = wk["contributionDays"]
             for row_i in range(4):
-                # Aggregate 7 days cleanly into 4 visual bands or show last 4 weekday rows if < 5
-                # Better: map 7 days into 4 compact height bands for clean aspect ratio
                 c_slice = days[row_i * 2 : row_i * 2 + 2]
                 cnt = sum(int(d["contributionCount"]) for d in c_slice)
                 if cnt == 0:
@@ -681,23 +669,23 @@ def render_activity(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, st
                 else:
                     ratio = cnt / (all_max * 1.6)
                     lv = 4 if ratio > 0.72 else 3 if ratio > 0.45 else 2 if ratio > 0.2 else 1
-                cells.append(f'<rect x="{26 + col_i * 16.0:.1f}" y="{138 + row_i * 10}" width="12.5" height="7.5" fill="{t["heat"][lv]}"/>')
-        foot_left = "Generated daily from GitHub contributionsCollection"
+                cells.append(f'<rect x="{28 + col_i * 15.9:.1f}" y="{144 + row_i * 10}" width="12.5" height="7.5" fill="{t["heat"][lv]}"/>')
+        foot_left = "Daily sync via GitHub GraphQL"
     else:
         n = 36
         vals = [int(22 + 34 * (math.sin(i * 0.42) * 0.5 + 0.5) + 26 * (math.cos(i * 1.13) * 0.5 + 0.5)) for i in range(n)]
         vals[28] = 92
         max_v = 100
         peak_i = 28
-        peak_label = "peak (api)"
-        right_label = "LIVE · API (PREVIEW WAVE)"
+        peak_label = "peak"
+        right_label = "PREVIEW"
         preview = deterministic_preview_grid(52)
         cells = []
         for col_i in range(52):
             for row_i in range(4):
                 lv = preview[col_i][row_i]
-                cells.append(f'<rect x="{26 + col_i * 16.0:.1f}" y="{138 + row_i * 10}" width="12.5" height="7.5" fill="{t["heat"][lv]}"/>')
-        foot_left = "Fills with real daily commits after first GitHub Actions run"
+                cells.append(f'<rect x="{28 + col_i * 15.9:.1f}" y="{144 + row_i * 10}" width="12.5" height="7.5" fill="{t["heat"][lv]}"/>')
+        foot_left = "Synced via GitHub Actions"
 
     n_pts = len(vals)
     coords = [(x0 + (i / max(1, n_pts - 1)) * w, y0 + h - (v / max_v) * h) for i, v in enumerate(vals)]
@@ -707,47 +695,22 @@ def render_activity(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, st
     lbl_x = peak_x - 14 if peak_x > 160 else peak_x + 14
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="202" viewBox="0 0 880 202" role="img" aria-label="90-day activity sparkline and heatmap">'
-        f"{font_style_block(fonts, ['mono', 'mono_b'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-label="90-day activity sparkline and heatmap">'
+        f"{font_style_block(fonts, ['mono', 'mono_m'])}"
         f"{svg_defs(t, k)}"
-        f'<rect x="1" y="1" width="878" height="200" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<rect x="1" y="1" width="878" height="222" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1"/>'
-        f'<text x="26" y="30" fill="{t["text"]}" font-size="10" font-weight="600" letter-spacing="0.14em" font-family="{MONO}">90-DAY ACTIVITY &amp; HEATMAP</text>'
-        f'<text x="854" y="30" text-anchor="end" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">{x(right_label)}</text>'
-        f'<line x1="26" y1="{y0:.0f}" x2="854" y2="{y0:.0f}" stroke="{t["border"]}" stroke-dasharray="2 4" stroke-width="1"/>'
-        f'<line x1="26" y1="{y0 + h:.0f}" x2="854" y2="{y0 + h:.0f}" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="28" y="32" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">90-DAY ACTIVITY &amp; HEATMAP</text>'
+        f'<text x="852" y="32" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(right_label)}</text>'
+        f'<line x1="28" y1="{y0:.0f}" x2="852" y2="{y0:.0f}" stroke="{t["border"]}" stroke-dasharray="2 4" stroke-width="1"/>'
+        f'<line x1="28" y1="{y0 + h:.0f}" x2="852" y2="{y0 + h:.0f}" stroke="{t["border"]}" stroke-width="1"/>'
         f'<path d="{line_d}" fill="none" stroke="{t["text"]}" stroke-width="1.6" stroke-linejoin="round"/>'
         f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="3.6" fill="{t["foilA"]}"/>'
         f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="7.5" fill="none" stroke="{t["micro"]}" stroke-width="0.9"/>'
-        f'<text x="{lbl_x:.1f}" y="{peak_y + 3:.1f}" text-anchor="{lbl_anchor}" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">{x(peak_label)}</text>'
+        f'<text x="{lbl_x:.1f}" y="{peak_y + 4:.1f}" text-anchor="{lbl_anchor}" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(peak_label)}</text>'
         f"{''.join(cells)}"
-        f'<text x="26" y="190" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">{x(foot_left)}</text>'
-        f'<text x="854" y="190" text-anchor="end" fill="{t["micro"]}" font-size="9.5" font-family="{MONO}">Less · More</text>'
-        "</svg>"
-    )
-
-
-def render_arsenal(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str]) -> str:
-    xs = [0, 304, 608]
-    cols = []
-    for i, col in enumerate(cfg["arsenal"]):
-        cx = xs[i]
-        lines = "".join(
-            f'<text x="{cx}" y="{62 + li * 21}" fill="{t["text"]}" font-size="11.2" font-family="{SANS}">{x(ln)}</text>'
-            for li, ln in enumerate(col["lines"])
-        )
-        cols.append(
-            f'<text x="{cx}" y="36" fill="{t["micro"]}" font-size="9.8" font-weight="600" letter-spacing="0.14em" font-family="{MONO}">{x(col["title"])}</text>'
-            f"{lines}"
-        )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="128" viewBox="0 0 880 128" role="img" aria-label="Research, security, and engineering arsenal">'
-        f"{font_style_block(fonts, ['sans', 'mono_b'])}"
-        f'<line x1="0" y1="1" x2="880" y2="1" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<line x1="286" y1="22" x2="286" y2="108" stroke="{t["border"]}" stroke-width="1"/>'
-        f'<line x1="590" y1="22" x2="590" y2="108" stroke="{t["border"]}" stroke-width="1"/>'
-        f"{''.join(cols)}"
-        f'<line x1="0" y1="127" x2="880" y2="127" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<text x="28" y="206" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(foot_left)}</text>'
+        f'<text x="852" y="206" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">Less · More</text>'
         "</svg>"
     )
 
@@ -755,21 +718,20 @@ def render_arsenal(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str]
 def render_footer(cfg: dict[str, Any], data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"foot-{suffix}"
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="42" viewBox="0 0 880 42" role="img" aria-label="Profile colophon">'
-        f"{font_style_block(fonts, ['serif', 'serif_i', 'sans', 'mono'])}"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="48" viewBox="0 0 880 48" role="img" aria-label="Profile colophon">'
+        f"{font_style_block(fonts, ['sans', 'mono'])}"
         f"{svg_defs(t, k)}"
-        f'<text x="0" y="25" fill="{t["text"]}" font-size="16" font-family="{SERIF}">'
-        f'{x(cfg["first_name"])} <tspan font-style="italic" fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
-        f'<text x="108" y="24" fill="{t["muted"]}" font-size="11" font-family="{SANS}">· Research Intern @ BRIN · {x(cfg["off_duty_line"])}</text>'
-        f'<text x="880" y="24" text-anchor="end" fill="{t["micro"]}" font-size="9.8" font-family="{MONO}">synced {x(data["updated_utc"])} · {suffix}</text>'
+        f'<text x="0" y="28" fill="{t["text"]}" font-size="14" font-weight="600" font-family="{SANS}">'
+        f'{x(cfg["first_name"])} <tspan fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
+        f'<text x="108" y="28" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">· Research Intern, BRIN</text>'
+        f'<text x="880" y="28" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">updated {x(data["updated_utc"])}</text>'
         "</svg>"
     )
 
 
 def write_svg(name: str, content: str) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / name
-    out.write_text(content, encoding="utf-8", newline="\n")
+    (OUT_DIR / name).write_text(content, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -796,8 +758,6 @@ def main() -> None:
         write_svg(f"stats-{suffix}.svg", render_stats(data, t, fonts, suffix))
         count += 1
         write_svg(f"activity-{suffix}.svg", render_activity(data, t, fonts, suffix))
-        count += 1
-        write_svg(f"arsenal-{suffix}.svg", render_arsenal(cfg, t, fonts))
         count += 1
         write_svg(f"footer-{suffix}.svg", render_footer(cfg, data, t, fonts, suffix))
         count += 1

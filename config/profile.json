@@ -2,17 +2,17 @@
   "username": "MahdiHbb1",
   "first_name": "Mahdi",
   "last_name": "Habibi",
-  "masthead_left": "MAHDI HABIBI / @MAHDIHBB1",
-  "masthead_right": "REMOTE-READY · UTC+7 (EU/APAC)",
-  "eyebrow": "APPLIED AI & ML RESEARCHER · SYSTEMS & SECURITY ENGINEER",
+  "masthead_left": "MAHDI HABIBI",
+  "masthead_right": "SEMARANG, ID · UTC+7",
+  "eyebrow": "APPLIED AI RESEARCH · SYSTEMS & SECURITY",
   "facts": [
-    ["CURRENT", "Research Intern · BRIN"],
-    ["FOCUS", "Applied AI, CV & Hybrid RAG"],
-    ["PRODUCTION", "FraudLens (BMT) · VaultMark"],
-    ["REMOTE", "UTC+7 · Async-First · EN / ID"]
+    ["CURRENT", "Research Intern, BRIN"],
+    ["RESEARCH", "Computer Vision · Hybrid RAG"],
+    ["PRODUCTION", "FraudLens · VaultMark"],
+    ["LANGUAGES", "Python · TypeScript · Go"]
   ],
-  "location_line": "Open to Remote AI/ML, Applied AI & Security Engineering roles",
-  "off_duty_line": "Prev. Head of IT Sec @ CODELINES · Arabic poetry",
+  "location_line": "Informatics Engineering, UNNES · English & Indonesian",
+  "off_duty_line": "Classical Arabic poetry",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mahdihabibi19/" },
     { "label": "Portfolio", "url": "https://mahdihabibi.vercel.app" },
@@ -29,8 +29,9 @@
       "cat": "PRODUCTION AI",
       "name": "FraudLens",
       "tag": "LIVE INSTITUTION",
-      "desc": "AI fraud detection processing real transactions at BMT Insan Mandiri.",
-      "stack": "MahdiHbb1/fraud-app-project · Python · Machine Learning",
+      "desc1": "AI transaction fraud detection system running",
+      "desc2": "in production at BMT Insan Mandiri.",
+      "stack": "MahdiHbb1/fraud-app-project · Python · ML",
       "url": "https://github.com/MahdiHbb1/fraud-app-project",
       "diagram": "pulse",
       "diagram_label": "ANOMALY FLAG · LIVE TX"
@@ -41,8 +42,9 @@
       "cat": "AGENTIC AI & RAG",
       "name": "VaultMark",
       "tag": "LIVE DEMO",
-      "desc": "Agentic digital-forensics & human-in-the-loop legal companion.",
-      "stack": "MahdiHbb1/vaultmark · Next.js 15 · FastAPI · Gemini · Hybrid RAG",
+      "desc1": "Agentic digital-forensics and human-in-the-loop",
+      "desc2": "legal companion powered by Hybrid RAG.",
+      "stack": "MahdiHbb1/vaultmark · Next.js · FastAPI",
       "url": "https://github.com/MahdiHbb1/vaultmark",
       "diagram": "graph",
       "diagram_label": "HYBRID RAG · EVIDENCE GRAPH"
@@ -55,9 +57,9 @@
       "cat": "COMPUTER VISION",
       "name": "Fabric Defect CNN",
       "tag": "THESIS",
-      "desc1": "Dual-branch CNN (Sobel edge + RGB) for fabric",
-      "desc2": "defect detection evaluated on AITEX dataset.",
-      "stack": "Python · TensorFlow · Dual-Branch CNN",
+      "desc1": "Dual-branch CNN (Sobel + RGB) for fabric",
+      "desc2": "defect detection on the AITEX dataset.",
+      "stack": "Python · TensorFlow · Computer Vision",
       "url": "https://github.com/MahdiHbb1/fabric-defect-cnn-dual-branch-cnn"
     },
     {
@@ -66,20 +68,20 @@
       "cat": "ANOMALY TRIAGE",
       "name": "SignalRewind",
       "tag": "STANFORD CIP X",
-      "desc1": "Deterministic + AI anomaly triage console with",
-      "desc2": "rollback & compaction memory architecture.",
-      "stack": "Python · AI Systems · Anomaly Detection",
+      "desc1": "Deterministic and AI anomaly triage with",
+      "desc2": "rollback and compaction memory.",
+      "stack": "Python · AI Systems · Anomaly Triage",
       "url": "https://github.com/MahdiHbb1/signalrewind"
     },
     {
       "slug": "card-crypto",
       "index": "05",
       "cat": "SECURITY & CRYPTO",
-      "name": "Cryptanalysis & ML S-Box",
+      "name": "Cryptanalysis & S-Box ML",
       "tag": "RESEARCH",
-      "desc1": "Ciphertext-only classical cipher solver CLI &",
-      "desc2": "ML-based S-Box encryption evaluation suite.",
-      "stack": "Python · XGBoost · Classical Crypto",
+      "desc1": "Ciphertext-only classical cipher solver",
+      "desc2": "and ML-based S-Box encryption analysis.",
+      "stack": "Python · XGBoost · Cryptography",
       "url": "https://github.com/MahdiHbb1/universal-cryptanalysis-engine"
     },
     {
@@ -88,9 +90,9 @@
       "cat": "PRODUCTION SYSTEMS",
       "name": "JKommerce & TikTok Studio",
       "tag": "LIVE APPS",
-      "desc1": "Luxury batik storefront (janoerkoening.my.id)",
-      "desc2": "& multi-tenant AI video PWA (Supabase RLS).",
-      "stack": "React 18 · Next.js PWA · Supabase",
+      "desc1": "Live batik storefront and multi-tenant",
+      "desc2": "AI video studio with Supabase RLS.",
+      "stack": "React · Next.js · Supabase",
       "url": "https://github.com/MahdiHbb1/JKommerce"
     }
   ],
@@ -101,31 +103,5 @@
     "KTCG CTF 2026",
     "GCW",
     "TCP1P"
-  ],
-  "arsenal": [
-    {
-      "title": "01 / AI & RESEARCH",
-      "lines": [
-        "Python · TensorFlow · Dual-Branch CNN",
-        "Agentic AI · Hybrid RAG · Gemini API",
-        "XGBoost · Anomaly Triage · CV"
-      ]
-    },
-    {
-      "title": "02 / SECURITY & CRYPTO",
-      "lines": [
-        "Kali Linux · Burp Suite · Ghidra · radare2",
-        "GDB · pwntools · Hashcat · John",
-        "Classical & Modern Cryptanalysis"
-      ]
-    },
-    {
-      "title": "03 / FULL-STACK & SYSTEMS",
-      "lines": [
-        "TypeScript · Next.js 15 · React 18 / Vite",
-        "FastAPI · Go + MySQL · PHP · Express",
-        "Supabase RLS · Docker · GitHub Actions"
-      ]
-    }
   ]
 }

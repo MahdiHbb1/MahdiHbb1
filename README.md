@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg" />
-  <img alt="Mahdi Habibi: Applied AI and ML Researcher, Systems and Security Engineer" src="./assets/generated/hero-light.svg" width="100%" />
+  <img alt="Mahdi Habibi: Applied AI Research, Systems and Security" src="./assets/generated/hero-light.svg" width="100%" />
 </picture>
 
 <p>
@@ -13,10 +13,6 @@
   <a href="mailto:mahdihabibi31352@gmail.com"><strong>Email</strong></a>
   &nbsp;&nbsp;&middot;&nbsp;&nbsp;
   <a href="https://github.com/MahdiHbb1"><strong>GitHub</strong></a>
-</p>
-
-<p>
-  <sub><strong>Open to Remote AI/ML &amp; Security Roles</strong> &middot; Timezone <code>UTC+7</code> (4+ hrs overlap with EU/CET, full APAC) &middot; Async-First &middot; English &amp; Indonesian</sub>
 </p>
 
 <br />
@@ -30,7 +26,7 @@
 
 <br />
 
-Applied AI &amp; ML researcher (interning at **BRIN**, Indonesia's National Research and Innovation Agency) who ships production systems end-to-end across **computer vision**, **agentic RAG**, and **offensive security / cryptography**. Proven independent execution for real institutions (including **FraudLens**, live fraud detection at BMT Insan Mandiri), comfortable working asynchronously in distributed teams with written specs, clean PRs, and reproducible automation.
+Applied AI &amp; ML researcher at **BRIN** (Indonesia's National Research and Innovation Agency), building production systems across **computer vision**, **agentic RAG**, and **security / cryptography**. Previously led the IT Security division at **CODELINES** (UNNES) and shipped live fraud detection (**FraudLens**) for BMT Insan Mandiri.
 
 ---
 
@@ -136,23 +132,7 @@ Applied AI &amp; ML researcher (interning at **BRIN**, Indonesia's National Rese
   <img alt="90-day contribution activity sparkline and heatmap" src="./assets/generated/activity-light.svg" width="100%" />
 </picture>
 
-</div>
-
-<details>
-<summary><strong>Remote Collaboration &amp; Engineering Standards</strong></summary>
-
 <br />
-
-- **Timezone Overlap**: Based in `UTC+7` (WIB, Semarang, Indonesia), offering 4+ hours of daily overlap with EU/CET morning hours and full overlap across APAC.
-- **Async Communication**: Comfortable driving work through written RFCs, concise architecture docs, clear issue descriptions, and self-contained pull requests in English or Indonesian.
-- **Reproducibility &amp; CI/CD**: Automated daily asset generation and verification workflows via GitHub Actions; containerized deployments with clear setup instructions.
-- **Security by Design**: Applies threat modeling, row-level security (Supabase RLS), bot protection (Cloudflare Turnstile), and least-privilege token scoping across shipped projects.
-
-</details>
-
-<br />
-
-<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/footer-dark.svg" />
