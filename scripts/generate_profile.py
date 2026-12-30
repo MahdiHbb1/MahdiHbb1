@@ -830,6 +830,117 @@ def render_linkedin_banner(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[s
     )
 
 
+def fetch_research_notes(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    notes_repo = str(cfg.get("notes_repo") or "").strip()
+    fallback = list(cfg.get("fallback_notes") or [])[:3]
+    if not notes_repo:
+        return fallback
+
+    token = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"bearer {token}"
+
+    url = f"https://api.github.com/repos/{notes_repo}/contents/notes/index.json"
+    try:
+        resp = http_json(url, headers=headers)
+        raw_b64 = resp.get("content", "")
+        if not raw_b64:
+            return fallback
+        parsed = json.loads(base64.b64decode(raw_b64).decode("utf-8"))
+        if isinstance(parsed, list) and parsed:
+            cleaned = [item for item in parsed if isinstance(item, dict) and item.get("title") and item.get("path")]
+            if cleaned:
+                cleaned.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+                print(f"[notes] Synced {min(3, len(cleaned))} note(s) from {notes_repo}")
+                return cleaned[:3]
+    except Exception as exc:
+        print(f"[notes] Warning: {exc} (using fallback_notes from config)")
+    return fallback
+
+
+def truncate_text(value: str, limit: int) -> str:
+    clean = " ".join(str(value).split())
+    if len(clean) <= limit:
+        return clean
+    return clean[: limit - 3].rstrip() + "..."
+
+
+def render_notes(notes: list[dict[str, Any]], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
+    k = f"notes-{suffix}"
+    items = notes[:3]
+    h = 264
+    rows_svg = []
+    for i, note in enumerate(items):
+        y_base = 74 + i * 62
+        cat = str(note.get("category") or "NOTE").upper()
+        date_str = str(note.get("date") or "")
+        title = truncate_text(str(note.get("title") or ""), 84)
+        summary = truncate_text(str(note.get("summary") or ""), 112)
+        src_full = str(note.get("source_repo") or "")
+        src_short = src_full.split("/")[-1] if src_full else "research-notes"
+        div = (
+            f'<line x1="28" y1="{y_base + 50}" x2="852" y2="{y_base + 50}" stroke="{t["border"]}" stroke-opacity="0.8" stroke-width="1"/>'
+            if i < len(items) - 1
+            else ""
+        )
+        rows_svg.append(
+            f'<text x="28" y="{y_base}" fill="{t["micro"]}" font-size="12" font-weight="500" letter-spacing="0.06em" font-family="{MONO}">{i + 1:02d} / {x(cat)}</text>'
+            f'<text x="852" y="{y_base}" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(date_str)}</text>'
+            f'<text x="28" y="{y_base + 21}" fill="{t["text"]}" font-size="14" font-weight="600" font-family="{SANS}">{x(title)}</text>'
+            f'<text x="852" y="{y_base + 21}" text-anchor="end" fill="{t["muted"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(src_short)} &#x2197;</text>'
+            f'<text x="28" y="{y_base + 39}" fill="{t["muted"]}" font-size="12" font-weight="400" font-family="{SANS}">{x(summary)}</text>'
+            f"{div}"
+        )
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{h}" viewBox="0 0 880 {h}" role="img" aria-label="Research and engineering notes">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
+        f"{svg_defs(t, k)}"
+        f'<rect x="1" y="1" width="878" height="{h - 2}" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.2"/>'
+        f'<text x="28" y="34" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.08em" font-family="{MONO}">RESEARCH &amp; ENGINEERING NOTES</text>'
+        f'<text x="852" y="34" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">SYNCED · RESEARCH-NOTES</text>'
+        f'<line x1="28" y1="48" x2="852" y2="48" stroke="{t["border"]}" stroke-width="1"/>'
+        f"{''.join(rows_svg)}"
+        "</svg>"
+    )
+
+
+def sync_readme_notes(notes: list[dict[str, Any]], cfg: dict[str, Any]) -> None:
+    readme_path = ROOT / "README.md"
+    notes_repo = str(cfg.get("notes_repo") or "").strip()
+    if not readme_path.exists() or not notes_repo:
+        return
+    start_marker = "<!-- NOTES:START -->"
+    end_marker = "<!-- NOTES:END -->"
+    original = readme_path.read_text(encoding="utf-8")
+    if start_marker not in original or end_marker not in original:
+        return
+
+    lines = [
+        "| Date | Topic | Note | Source |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for note in notes[:3]:
+        date_str = str(note.get("date") or "")
+        cat = str(note.get("category") or "NOTE").upper()
+        title = str(note.get("title") or "").replace("|", "/")
+        path = str(note.get("path") or "").lstrip("/")
+        note_url = f"https://github.com/{notes_repo}/blob/main/{path}"
+        src_full = str(note.get("source_repo") or "")
+        src_short = src_full.split("/")[-1] if src_full else "research-notes"
+        src_url = f"https://github.com/{src_full}" if src_full else f"https://github.com/{notes_repo}"
+        lines.append(f"| `{date_str}` | `{cat}` | [{title}]({note_url}) | [{src_short}]({src_url}) |")
+
+    before, rest = original.split(start_marker, 1)
+    _, after = rest.split(end_marker, 1)
+    updated = f"{before}{start_marker}\n" + "\n".join(lines) + f"\n{end_marker}{after}"
+    if updated != original:
+        readme_path.write_text(updated, encoding="utf-8", newline="\n")
+        print("[notes] Updated README.md notes table")
+
+
 def write_svg(name: str, content: str) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / name).write_text(content, encoding="utf-8", newline="\n")
@@ -841,6 +952,8 @@ def main() -> None:
     print(f"[fonts] Loaded {len(fonts)}/{len(FONT_SPECS)} embedded Latin WOFF2 fonts")
 
     data = fetch_profile_data(cfg)
+    notes = fetch_research_notes(cfg)
+    sync_readme_notes(notes, cfg)
 
     count = 0
     for suffix, t in THEMES.items():
@@ -854,6 +967,8 @@ def main() -> None:
         for card in cfg["index_cards"]:
             write_svg(f"{card['slug']}-{suffix}.svg", render_index_card(card, t, fonts, suffix))
             count += 1
+        write_svg(f"notes-{suffix}.svg", render_notes(notes, t, fonts, suffix))
+        count += 1
         write_svg(f"skyline-{suffix}.svg", render_skyline(data, t, fonts, suffix))
         count += 1
         write_svg(f"stats-{suffix}.svg", render_stats(data, t, fonts, suffix))

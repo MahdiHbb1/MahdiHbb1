@@ -113,6 +113,29 @@ Applied AI &amp; ML researcher at **BRIN** (Indonesia's National Research and In
 
 ---
 
+## Research &amp; Engineering Notes
+
+<div align="center">
+
+<a href="https://github.com/MahdiHbb1/research-notes">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/notes-dark.svg" />
+    <img alt="Latest research and engineering notes synced from MahdiHbb1/research-notes" src="./assets/generated/notes-light.svg" width="100%" />
+  </picture>
+</a>
+
+</div>
+
+<!-- NOTES:START -->
+| Date | Topic | Note | Source |
+| :--- | :--- | :--- | :--- |
+| `2026-12-30` | `COMPUTER VISION` | [Fixing Threshold & Aggregation Leakage in Small-Sample CNNs](https://github.com/MahdiHbb1/research-notes/blob/main/notes/2026-12-leakage-free-cnn-evaluation.md) | [fabric-defect-cnn-dual-branch-cnn](https://github.com/MahdiHbb1/fabric-defect-cnn-dual-branch-cnn) |
+| `2026-12-30` | `PRODUCTION ML` | [Eliminating Train/Inference Encoding Skew in FraudLens](https://github.com/MahdiHbb1/research-notes/blob/main/notes/2026-12-fraudlens-train-inference-skew.md) | [fraud-app-project](https://github.com/MahdiHbb1/fraud-app-project) |
+| `2026-12-30` | `AI SYSTEMS` | [Deterministic Rules First, LLM Explanations Second in Alert Triage](https://github.com/MahdiHbb1/research-notes/blob/main/notes/2026-12-deterministic-ai-anomaly-triage.md) | [signalrewind](https://github.com/MahdiHbb1/signalrewind) |
+<!-- NOTES:END -->
+
+---
+
 ## Live Engineering Signal &amp; Contributions
 
 <div align="center">
