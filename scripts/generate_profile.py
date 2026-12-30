@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "profile.json"
 FONT_DIR = ROOT / "assets" / "fonts"
 OUT_DIR = ROOT / "assets" / "generated"
+EXPORT_DIR = ROOT / "assets" / "exports"
 
 USER_AGENT = "MahdiHbb1-Profile-Generator/2.0"
 
@@ -94,7 +95,7 @@ def load_font_b64() -> dict[str, str]:
     return cache
 
 
-def font_style_block(fonts: dict[str, str], used_keys: list[str]) -> str:
+def font_style_block(fonts: dict[str, str], used_keys: list[str], extra_css: str = "") -> str:
     rules = []
     for k in used_keys:
         if k not in fonts:
@@ -105,6 +106,8 @@ def font_style_block(fonts: dict[str, str], used_keys: list[str]) -> str:
             f"font-weight:{weight};font-display:block;"
             f"src:url('data:font/woff2;base64,{fonts[k]}') format('woff2');}}"
         )
+    if extra_css:
+        rules.append(extra_css)
     if not rules:
         return ""
     return f"<style>{''.join(rules)}</style>"
@@ -266,6 +269,8 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
         ],
         "langs_subtitle": "24 REPOS",
         "langs_footnote": "Synced daily via GitHub GraphQL.",
+        "latest_repo": "",
+        "latest_pushed": "",
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC"),
     }
 
@@ -282,6 +287,12 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
                     node { name }
                   }
                 }
+              }
+            }
+            recentRepos: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}, first: 5) {
+              nodes {
+                name
+                pushedAt
               }
             }
             allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
@@ -341,14 +352,23 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
                 data["busiest_date"] = busy_d
                 data["weeks"] = weeks
                 data["days"] = flat_days
-                print(f"[graphql] OK: {data['public_repos']} public repos, {data['total_contributions']} contributions (12M)")
+                recent = (user.get("recentRepos") or {}).get("nodes") or []
+                for rr in recent:
+                    rname = str(rr.get("name") or "")
+                    rpushed = str(rr.get("pushedAt") or "")
+                    if rname and rname.lower() != username.lower():
+                        data["latest_repo"] = rname
+                        data["latest_pushed"] = rpushed[:10]
+                        break
+
+                print(f"[graphql] OK: {data['public_repos']} public repos, {data['total_contributions']} contributions (12M), latest={data['latest_repo']}")
                 return data
         except Exception as exc:
             print(f"[graphql] Warning: {exc} (falling back to public REST)")
 
     try:
         user_info = http_json(f"https://api.github.com/users/{username}")
-        repos = http_json(f"https://api.github.com/users/{username}/repos?per_page=100")
+        repos = http_json(f"https://api.github.com/users/{username}/repos?per_page=100&sort=pushed")
         data["source"] = "rest"
         data["public_repos"] = int(user_info.get("public_repos", data["public_repos"]))
         if isinstance(repos, list) and repos:
@@ -356,7 +376,14 @@ def fetch_profile_data(cfg: dict[str, Any]) -> dict[str, Any]:
             if langs:
                 data["langs"] = langs
                 data["langs_subtitle"] = lsub
-        print(f"[rest] OK: {data['public_repos']} public repos (GraphQL contributions will sync via Actions)")
+            for r in repos:
+                rname = str(r.get("name") or "")
+                rpushed = str(r.get("pushed_at") or "")
+                if not r.get("fork") and rname and rname.lower() != username.lower():
+                    data["latest_repo"] = rname
+                    data["latest_pushed"] = rpushed[:10]
+                    break
+        print(f"[rest] OK: {data['public_repos']} public repos, latest={data['latest_repo']} (GraphQL contributions will sync via Actions)")
     except Exception as exc:
         print(f"[rest] Warning: {exc} (using verified config fallback)")
 
@@ -386,12 +413,29 @@ def render_hero(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], s
         f'<text x="{fact_xs[i]}" y="230" fill="{t["text"]}" font-size="14" font-weight="400" font-family="{SANS}">{x(val)}</text>'
         for i, (lbl, val) in enumerate(cfg["facts"])
     )
+    hero_css = (
+        f"@keyframes shimmerSweep{{0%{{transform:translateX(-180px);opacity:0;}}"
+        f"18%{{opacity:{'0.6' if suffix == 'dark' else '0.9'};}}"
+        f"62%{{opacity:{'0.5' if suffix == 'dark' else '0.8'};}}"
+        f"82%,100%{{transform:translateX(860px);opacity:0;}}}}"
+        f".shimmer-bar{{animation:shimmerSweep 9s ease-in-out infinite;}}"
+        f"@media(prefers-reduced-motion:reduce){{.shimmer-bar{{animation:none;opacity:0;}}}}"
+    )
+    shimmer_defs = (
+        f'<defs><clipPath id="topEdge-{k}"><rect x="16" y="1" width="848" height="2"/></clipPath>'
+        f'<linearGradient id="shimmerGrad-{k}" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{t["specEdgeB"]}" stop-opacity="0"/>'
+        f'<stop offset="50%" stop-color="{t["foilA"] if suffix == "dark" else "#ffffff"}" stop-opacity="1"/>'
+        f'<stop offset="100%" stop-color="{t["specEdgeB"]}" stop-opacity="0"/>'
+        f'</linearGradient></defs>'
+    )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{h}" viewBox="0 0 880 {h}" role="img" aria-label="Mahdi Habibi profile hero">'
-        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
-        f"{svg_defs(t, k)}"
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'], hero_css)}"
+        f"{svg_defs(t, k)}{shimmer_defs}"
         f'<rect x="1" y="1" width="878" height="{h - 2}" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="16" y1="1.5" x2="864" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.3"/>'
+        f'<g clip-path="url(#topEdge-{k})"><rect class="shimmer-bar" x="16" y="1" width="160" height="2" fill="url(#shimmerGrad-{k})"/></g>'
         f'<text x="34" y="34" fill="{t["text"]}" font-size="12" font-weight="500" letter-spacing="0.1em" font-family="{MONO}">{x(cfg["masthead_left"])}</text>'
         f'<text x="846" y="34" text-anchor="end" fill="{t["muted"]}" font-size="12" font-weight="400" letter-spacing="0.06em" font-family="{MONO}">{x(cfg["masthead_right"])}</text>'
         f'<line x1="34" y1="48" x2="846" y2="48" stroke="{t["border"]}" stroke-width="1"/>'
@@ -447,25 +491,36 @@ def render_metrics(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str
 def render_spotlight(item: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"{item['slug']}-{suffix}"
     if item["diagram"] == "pulse":
+        spot_css = (
+            "@keyframes pulseRing{0%,100%{opacity:0.25;transform:scale(0.85);}"
+            "50%{opacity:0.95;transform:scale(1.22);}}"
+            ".pulse-ring{transform-origin:148px 18px;animation:pulseRing 4.5s ease-in-out infinite;}"
+            "@media(prefers-reduced-motion:reduce){.pulse-ring{animation:none;opacity:0.6;}}"
+        )
         diagram = (
             f'<g transform="translate(598, 32)">'
             f'<rect x="0" y="0" width="250" height="116" rx="4" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'<line x1="18" y1="54" x2="232" y2="54" stroke="{t["border"]}" stroke-dasharray="2 3" stroke-width="1"/>'
             f'<path d="M18 54 L60 54 L76 42 L90 66 L108 54 L132 54 L148 18 L164 80 L180 54 L232 54" fill="none" stroke="{t["text"]}" stroke-width="1.6" stroke-linejoin="round"/>'
             f'<circle cx="148" cy="18" r="3.5" fill="{t["foilA"]}"/>'
-            f'<circle cx="148" cy="18" r="8" fill="none" stroke="{t["micro"]}" stroke-width="0.9"/>'
+            f'<circle class="pulse-ring" cx="148" cy="18" r="8" fill="none" stroke="{t["muted"]}" stroke-width="1"/>'
             f'<text x="18" y="100" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(item["diagram_label"])}</text>'
             "</g>"
         )
     else:
+        spot_css = (
+            "@keyframes ragFlow{to{stroke-dashoffset:-20;}}"
+            ".rag-flow{animation:ragFlow 6s linear infinite;}"
+            "@media(prefers-reduced-motion:reduce){.rag-flow{animation:none;}}"
+        )
         diagram = (
             f'<g transform="translate(598, 32)">'
             f'<rect x="0" y="0" width="250" height="116" rx="4" fill="{t["well"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'<g stroke="{t["micro"]}" stroke-width="1">'
-            f'<line x1="48" y1="32" x2="125" y2="52"/>'
-            f'<line x1="48" y1="72" x2="125" y2="52"/>'
-            f'<line x1="125" y1="52" x2="202" y2="32"/>'
-            f'<line x1="125" y1="52" x2="202" y2="72"/>'
+            f'<line class="rag-flow" stroke-dasharray="4 6" x1="48" y1="32" x2="125" y2="52"/>'
+            f'<line class="rag-flow" stroke-dasharray="4 6" x1="48" y1="72" x2="125" y2="52"/>'
+            f'<line class="rag-flow" stroke-dasharray="4 6" x1="125" y1="52" x2="202" y2="32"/>'
+            f'<line class="rag-flow" stroke-dasharray="4 6" x1="125" y1="52" x2="202" y2="72"/>'
             "</g>"
             f'<circle cx="48" cy="32" r="6" fill="{t["cardTop"]}" stroke="{t["text"]}" stroke-width="1.2"/>'
             f'<circle cx="48" cy="72" r="6" fill="{t["cardTop"]}" stroke="{t["muted"]}" stroke-width="1.2"/>'
@@ -477,7 +532,7 @@ def render_spotlight(item: dict[str, Any], t: dict[str, Any], fonts: dict[str, s
         )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-label="{x(item["name"])}">'
-        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'], spot_css)}"
         f"{svg_defs(t, k)}"
         f'<rect x="1" y="1" width="878" height="178" rx="6" fill="url(#surf-{k})" stroke="{t["border"]}" stroke-width="1"/>'
         f'<line x1="14" y1="1.5" x2="866" y2="1.5" stroke="url(#spec-{k})" stroke-width="1.2"/>'
@@ -717,6 +772,10 @@ def render_activity(data: dict[str, Any], t: dict[str, Any], fonts: dict[str, st
 
 def render_footer(cfg: dict[str, Any], data: dict[str, Any], t: dict[str, Any], fonts: dict[str, str], suffix: str) -> str:
     k = f"foot-{suffix}"
+    if data.get("latest_repo") and data.get("latest_pushed"):
+        right_text = f"latest: {data['latest_repo']} ({data['latest_pushed']}) · synced {data['updated_utc']}"
+    else:
+        right_text = f"synced {data['updated_utc']}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="48" viewBox="0 0 880 48" role="img" aria-label="Profile colophon">'
         f"{font_style_block(fonts, ['sans', 'mono'])}"
@@ -724,7 +783,49 @@ def render_footer(cfg: dict[str, Any], data: dict[str, Any], t: dict[str, Any], 
         f'<text x="0" y="28" fill="{t["text"]}" font-size="14" font-weight="600" font-family="{SANS}">'
         f'{x(cfg["first_name"])} <tspan fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
         f'<text x="108" y="28" fill="{t["muted"]}" font-size="14" font-weight="400" font-family="{SANS}">· Research Intern, BRIN</text>'
-        f'<text x="880" y="28" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">updated {x(data["updated_utc"])}</text>'
+        f'<text x="880" y="28" text-anchor="end" fill="{t["micro"]}" font-size="12" font-weight="400" font-family="{MONO}">{x(right_text)}</text>'
+        "</svg>"
+    )
+
+
+def render_linkedin_banner(cfg: dict[str, Any], t: dict[str, Any], fonts: dict[str, str]) -> str:
+    """Render 1584x396 LinkedIn cover banner matching the Brushed Silver Monochrome GitHub profile.
+
+    Leaves bottom-left (x=0..460, y=160..396) uncluttered for LinkedIn's circular avatar safe zone.
+    """
+    k = "linkedin-dark"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" role="img" aria-label="LinkedIn cover banner for Mahdi Habibi">'
+        f"{font_style_block(fonts, ['sans', 'mono', 'mono_m'])}"
+        f"{svg_defs(t, k)}"
+        # Base matte obsidian surface with gentle anodized depth
+        f'<rect x="0" y="0" width="1584" height="396" fill="url(#surf-{k})"/>'
+        f'<line x1="0" y1="1.5" x2="1584" y2="1.5" stroke="url(#spec-{k})" stroke-width="2"/>'
+        # Subtle architectural registration lines (right canvas only, respecting avatar safe zone)
+        f'<line x1="480" y1="48" x2="480" y2="348" stroke="{t["border"]}" stroke-width="1" stroke-opacity="0.8"/>'
+        f'<line x1="480" y1="90" x2="1508" y2="90" stroke="{t["border"]}" stroke-width="1" stroke-opacity="0.55"/>'
+        f'<line x1="480" y1="306" x2="1508" y2="306" stroke="{t["border"]}" stroke-width="1" stroke-opacity="0.55"/>'
+        # Quiet corner hairline marks
+        f'<g stroke="{t["micro"]}" stroke-width="1" opacity="0.45">'
+        f'<path d="M1496 36 H1512 V52"/>'
+        f'<path d="M1496 360 H1512 V344"/>'
+        f'</g>'
+        # Top-right coordinate meta
+        f'<text x="528" y="64" fill="{t["micro"]}" font-size="14" font-weight="500" letter-spacing="0.12em" font-family="{MONO}">{x(cfg["eyebrow"])}</text>'
+        f'<text x="1488" y="64" text-anchor="end" fill="{t["muted"]}" font-size="14" font-weight="400" letter-spacing="0.08em" font-family="{MONO}">{x(cfg["masthead_right"])}</text>'
+        # Display Name
+        f'<text x="528" y="198" fill="{t["text"]}" font-size="78" font-weight="600" letter-spacing="-0.03em" font-family="{SANS}">'
+        f'{x(cfg["first_name"])} <tspan fill="url(#foil-{k})">{x(cfg["last_name"])}</tspan></text>'
+        # Silver rule accent under name
+        f'<line x1="528" y1="226" x2="1488" y2="226" stroke="{t["border"]}" stroke-width="1"/>'
+        f'<line x1="528" y1="226" x2="660" y2="226" stroke="url(#foil-{k})" stroke-width="2.2"/>'
+        # Executive role line
+        f'<text x="528" y="272" fill="{t["muted"]}" font-size="20" font-weight="400" font-family="{SANS}">Research Intern, BRIN  ·  Computer Vision, Hybrid RAG &amp; Cryptography</text>'
+        # Bottom-right links
+        f'<text x="528" y="346" fill="{t["text"]}" font-size="15" font-weight="500" letter-spacing="0.03em" font-family="{MONO}">github.com/MahdiHbb1</text>'
+        f'<text x="760" y="346" fill="{t["micro"]}" font-size="15" font-weight="400" font-family="{MONO}">·</text>'
+        f'<text x="790" y="346" fill="{t["muted"]}" font-size="15" font-weight="400" letter-spacing="0.03em" font-family="{MONO}">mahdihabibi.vercel.app</text>'
+        f'<text x="1488" y="346" text-anchor="end" fill="{t["micro"]}" font-size="14" font-weight="400" font-family="{MONO}">MH</text>'
         "</svg>"
     )
 
@@ -762,7 +863,11 @@ def main() -> None:
         write_svg(f"footer-{suffix}.svg", render_footer(cfg, data, t, fonts, suffix))
         count += 1
 
-    print(f"[done] Generated {count} SVGs in {OUT_DIR} (source={data['source']})")
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    (EXPORT_DIR / "linkedin-banner.svg").write_text(
+        render_linkedin_banner(cfg, THEMES["dark"], fonts), encoding="utf-8", newline="\n"
+    )
+    print(f"[done] Generated {count} SVGs in {OUT_DIR} + LinkedIn banner in {EXPORT_DIR} (source={data['source']})")
 
 
 if __name__ == "__main__":
