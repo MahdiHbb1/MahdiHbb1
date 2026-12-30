@@ -1,133 +1,106 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:1e40af&height=210&section=header&text=Mahdi%20Habibi&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Security%20Researcher%20%C2%B7%20Pentester%20in%20training%20%C2%B7%20Builder&descAlignY=58&descSize=17&descColor=93c5fd" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg" />
+  <img alt="Mahdi Habibi: AI and ML Researcher, Systems and Security" src="./assets/generated/hero-light.svg" width="100%" />
+</picture>
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=60A5FA&center=true&vCenter=true&width=680&lines=Head+of+IT+Security+%40+CODELINES;Web+Developer%2C+otw+Fullstack;CTF+Player%3A+Web+%2F+Crypto+%2F+RE+%2F+Forensics;Built+FraudLens%3A+AI+Fraud+Detection+in+Production;Next+stop%3A+Pentesting+in+Germany+%F0%9F%87%A9%F0%9F%87%AA" alt="Typing SVG"/>
+<p>
+  <a href="https://www.linkedin.com/in/mahdihabibi19/">LinkedIn</a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+  <a href="https://mahdihabibi.vercel.app">Portfolio</a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+  <a href="mailto:mahdihabibi31352@gmail.com">Email</a>
+  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+  <a href="https://github.com/MahdiHbb1">GitHub</a>
+</p>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/metrics-dark.svg" />
+  <img alt="Key profile metrics: 28 public repositories, 6 live deployed apps, BRIN research intern, 6 CTF competitions" src="./assets/generated/metrics-light.svg" width="100%" />
+</picture>
+
+<br />
+
+<a href="https://github.com/MahdiHbb1/fraud-app-project">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/spotlight-fraudlens-dark.svg" />
+    <img alt="FraudLens: AI fraud detection in production at BMT Insan Mandiri" src="./assets/generated/spotlight-fraudlens-light.svg" width="100%" />
+  </picture>
 </a>
 
-<p>
-  <a href="https://github.com/MahdiHbb1"><img src="https://img.shields.io/github/followers/MahdiHbb1?label=Follow&style=social" alt="Follow"/></a>
-  <img src="https://komarev.com/ghpvc/?username=MahdiHbb1&label=Profile%20views&color=1e40af&style=flat-square" alt="Profile views"/>
+<a href="https://github.com/MahdiHbb1/vaultmark">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/spotlight-vaultmark-dark.svg" />
+    <img alt="VaultMark: Agentic digital-forensics and human-in-the-loop legal companion" src="./assets/generated/spotlight-vaultmark-light.svg" width="100%" />
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/MahdiHbb1/fabric-cnn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/card-fabric-cnn-dark.svg" />
+      <img alt="Fabric Defect CNN: dual-branch CNN thesis research" src="./assets/generated/card-fabric-cnn-light.svg" width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/MahdiHbb1/signalrewind">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/card-signalrewind-dark.svg" />
+      <img alt="SignalRewind: AI anomaly triage console" src="./assets/generated/card-signalrewind-light.svg" width="49%" />
+    </picture>
+  </a>
 </p>
 
-</div>
-
-<br>
-
-## `neofetch`
-
-```
-%******++++*#+                             mahdi@codelines
-*******+++++*=                             ────────────────────────────────
-*******+****#+                             OS: ............ Kali Linux, Windows
-***********#*=                             Role: .......... Head of IT Security Division
-***********#-                              Org: ........... CODELINES, UKM RIPTEK UNNES
-****#***+=:                                Also: .......... Lab & Teaching Assistant, CS
-***##**=.                                  Dev.Focus: ..... Web Development, otw Fullstack
-+*##***.                                   Study: ......... Informatics Eng., Semester 5
-*###***.     :===-====                                      Universitas Negeri Semarang
-#####*#+  ... .-=-.:=*-              
-#######*  ::...:*=--+**:-                  Building: ..... FraudLens, AI fraud detection
-##%%###*:.-===-=***+#%*-:                                  in production @ BMT Insan Mandiri
-*%%#####+::--::.-=*=+#*-                   Research: ..... Deep learning for fabric defect
-#%%#**###+-::..:=++++*:                                    detection (undergrad thesis)
-#%##**#####:.:::-+**++               
-%###**#####=....:==+**.                    CTF.Categories: ...... pwn, web, crypto, forensics,
-##****#####+....:=***+%=                                          OSINT, RE, mobile, AD
-####*##**####=:::=*=-%@@%+:.               Languages.Code: ...... Python, C++, JavaScript, PHP
-#%#####*###%%@#=::.-@@@%@@@%%*+-:          Languages.Human: ..... Indonesian, English
-%#######%##%%*+#+-##%@%@@@@%%#%%%%#+-
-#%%%##*#%%%%%#%%#*@@##%@@@@@###%@%@@@      Hobby: ..... reading classical Arabic poetry (bilingual)
-%%@%%#%#%%%%%@@@%%%#@%%@@@@@@@%%%@@@@
-%%@%%#%%%@%%%%@@@%%@%%@@@@@%@@%#%@@@@      Contact
-%#%@%%#%%@%%%%%@@@@@%%@@@@@@@@%%%@@@@      Email: ...... mahdihabibi31352@gmail.com
-###@%%%#%@%%%%%@@@@%%%%@@%@@@@@%%@@@@      GitHub: ..... github.com/MahdiHbb1
-```
-
-I spend most of my time either breaking web apps and crypto challenges for CTFs, building full stack web apps end to end, or working on things that are supposed to stop other people from doing the same: fraud detection, defect detection, security tooling. The rest of my time is split between teaching, and reading/writing classical Arabic poetry, which has nothing to do with computers and I like it that way.
-
-## Featured Build: FraudLens
-
-An AI based fraud detection system I designed and built, currently running in production at **BMT Insan Mandiri**, a financial cooperative. Not a notebook demo: it processes real transaction data and flags fraud patterns for an actual institution.
-
-<div align="center">
-<a href="https://github.com/MahdiHbb1/fraud-app-project"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=fraud-app-project&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="fraud-app-project"/></a>
-<a href="https://github.com/MahdiHbb1/fabric-cnn"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=fabric-cnn&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="fabric-cnn"/></a>
-</div>
-
-Alongside that: **fabric-cnn**, a dual-branch CNN (Sobel edge detection + RGB) for fabric defect detection on the AITEX dataset, part of ongoing computer vision research feeding into my undergrad thesis.
-
-## CTF & Security Research
-
-Active in web exploitation, cryptography, reverse engineering, and forensics:
-
-`NHNC 2026` `TraceBash CTF 2026` `Gemastik 2025` `KTCG CTF 2026` `GCW` `TCP1P`
-
-Currently deep in a Flask/ECDSA challenge involving biased-nonce lattice attacks on BrainpoolP512r1, alongside a confused-deputy web challenge. Writeups and a consolidated knowledge base (100+ challenges across RE, web, crypto, PWN, and AD attack chains) are being pushed here as they're cleaned up.
-
-## Other Builds
-
-Fullstack projects outside the security track, mostly built to actually ship, not to sit in a portfolio:
-
-<div align="center">
-<a href="https://github.com/MahdiHbb1/VetClinic-web-app"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=VetClinic-web-app&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="VetClinic-web-app"/></a>
-<a href="https://github.com/MahdiHbb1/barbersync"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=barbersync&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="barbersync"/></a>
-<a href="https://github.com/MahdiHbb1/JKommerce"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=JKommerce&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="JKommerce"/></a>
-<a href="https://github.com/MahdiHbb1/DDweb"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=MahdiHbb1&repo=DDweb&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="DDweb"/></a>
-</div>
-
-- **VetClinic-web-app**: PHP clinic management system: appointments, medical records, inventory, Dockerized deployment.
-- **barbersync**: Booking & queue management for a barbershop. Express 5 + SQLite + Tailwind/Alpine.js.
-- **JKommerce**: React/Vite e-commerce platform for batik products: cart, wishlist, filtering, reviews.
-- **DDweb**: Deployed storefront for a food & cake business with WhatsApp checkout.
-
-## Tech & Tools
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,cpp,js,php,linux,bash,git,github,tensorflow&theme=dark&perline=9" alt="skills"/>
+<p align="center">
+  <a href="https://github.com/MahdiHbb1/universal-cryptanalysis-engine">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/card-crypto-dark.svg" />
+      <img alt="Cryptanalysis and ML S-Box research" src="./assets/generated/card-crypto-light.svg" width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/MahdiHbb1/JKommerce">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/card-systems-dark.svg" />
+      <img alt="JKommerce and TikTok Creator Hub live production systems" src="./assets/generated/card-systems-light.svg" width="49%" />
+    </picture>
+  </a>
 </p>
 
-<p>
-  <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white" alt="Kali"/>
-  <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white" alt="Burp Suite"/>
-  <img src="https://img.shields.io/badge/Ghidra-9333EA?style=flat-square" alt="Ghidra"/>
-  <img src="https://img.shields.io/badge/radare2-1F2937?style=flat-square" alt="radare2"/>
-  <img src="https://img.shields.io/badge/GDB-EF4444?style=flat-square" alt="GDB"/>
-  <img src="https://img.shields.io/badge/pwntools-0EA5E9?style=flat-square" alt="pwntools"/>
-  <img src="https://img.shields.io/badge/John_the_Ripper-374151?style=flat-square" alt="John"/>
-  <img src="https://img.shields.io/badge/Hashcat-16A34A?style=flat-square" alt="Hashcat"/>
+<p align="center">
+  <sub><strong>CTF RECORD</strong> &nbsp;/&nbsp; NHNC 2026 &middot; TraceBash CTF 2026 &middot; Gemastik 2025 &middot; KTCG CTF 2026 &middot; GCW &middot; TCP1P</sub>
 </p>
 
-## GitHub Stats
+<br />
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/skyline-dark.svg" />
+  <img alt="3D silver contribution skyline" src="./assets/generated/skyline-light.svg" width="100%" />
+</picture>
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=MahdiHbb1&show_icons=true&hide_border=true&title_color=60A5FA&icon_color=3B82F6&text_color=c9d1d9&bg_color=0d1117" alt="stats"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MahdiHbb1&layout=compact&hide_border=true&title_color=60A5FA&text_color=c9d1d9&bg_color=0d1117" alt="top languages"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg" />
+  <img alt="GitHub stats and primary language mix" src="./assets/generated/stats-light.svg" width="100%" />
+</picture>
 
-<img width="98%" src="https://github-readme-streak-stats.herokuapp.com/?user=MahdiHbb1&hide_border=true&background=0D1117&ring=1E40AF&fire=60A5FA&currStreakLabel=60A5FA" alt="streak"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg" />
+  <img alt="90-day contribution activity sparkline and heatmap" src="./assets/generated/activity-light.svg" width="100%" />
+</picture>
 
-<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=MahdiHbb1&bg_color=0d1117&color=93c5fd&line=1e40af&point=60a5fa&area=true&hide_border=true" alt="activity graph"/>
+<br />
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/arsenal-dark.svg" />
+  <img alt="AI and Research, Security and Cryptography, Full-Stack and Systems arsenal" src="./assets/generated/arsenal-light.svg" width="100%" />
+</picture>
 
-## Trophies
+<br />
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/footer-dark.svg" />
+  <img alt="Mahdi Habibi profile footer" src="./assets/generated/footer-light.svg" width="100%" />
+</picture>
 
-<img src="https://github-profile-trophy.vercel.app/?username=MahdiHbb1&theme=darkhub&no-frame=true&row=1&column=7&margin-w=8" alt="trophies"/>
-
-</div>
-
-## Connect
-
-<p>
-  <a href="mailto:mahdihabibi31352@gmail.com"><img src="https://img.shields.io/badge/-Gmail-D14836?style=flat&logo=gmail&logoColor=white" alt="Gmail"/></a>
-  <!-- <a href="LINKEDIN_URL"><img src="https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> -->
-  <!-- <a href="PORTFOLIO_URL"><img src="https://img.shields.io/badge/-Portfolio-1E40AF?style=flat&logo=googlechrome&logoColor=white" alt="Portfolio"/></a> -->
-</p>
-
-<div align="center">
-<sub><i><!-- drop one line of your own here, Arabic or otherwise --></i></sub>
 </div>

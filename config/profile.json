@@ -1,0 +1,131 @@
+{
+  "username": "MahdiHbb1",
+  "first_name": "Mahdi",
+  "last_name": "Habibi",
+  "masthead_left": "MAHDI HABIBI / @MAHDIHBB1",
+  "masthead_right": "RESEARCH INTERN · BRIN · ID",
+  "eyebrow": "AI & ML RESEARCHER · SYSTEMS & SECURITY",
+  "facts": [
+    ["CURRENT", "Research Intern · BRIN"],
+    ["RESEARCH", "CNN · Agentic AI · Hybrid RAG"],
+    ["SHIPPED", "FraudLens · VaultMark · JKommerce"],
+    ["PREVIOUS", "Head of IT Sec · CODELINES"]
+  ],
+  "location_line": "Semarang, Indonesia · Open to AI & Security roles",
+  "off_duty_line": "Classical Arabic poetry off-duty",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mahdihabibi19/" },
+    { "label": "Portfolio", "url": "https://mahdihabibi.vercel.app" },
+    { "label": "Email", "url": "mailto:mahdihabibi31352@gmail.com" },
+    { "label": "GitHub", "url": "https://github.com/MahdiHbb1" }
+  ],
+  "live_deployed_apps": 6,
+  "show_social_metrics": false,
+  "fallback_public_repos": 28,
+  "spotlights": [
+    {
+      "slug": "spotlight-fraudlens",
+      "index": "01",
+      "cat": "PRODUCTION AI",
+      "name": "FraudLens",
+      "tag": "LIVE INSTITUTION",
+      "desc": "AI fraud detection processing real transactions at BMT Insan Mandiri.",
+      "stack": "MahdiHbb1/fraud-app-project · Python · Machine Learning",
+      "url": "https://github.com/MahdiHbb1/fraud-app-project",
+      "diagram": "pulse",
+      "diagram_label": "ANOMALY FLAG · LIVE TX"
+    },
+    {
+      "slug": "spotlight-vaultmark",
+      "index": "02",
+      "cat": "AGENTIC AI & RAG",
+      "name": "VaultMark",
+      "tag": "LIVE DEMO",
+      "desc": "Agentic digital-forensics & human-in-the-loop legal companion.",
+      "stack": "MahdiHbb1/vaultmark · Next.js 15 · FastAPI · Gemini · Hybrid RAG",
+      "url": "https://github.com/MahdiHbb1/vaultmark",
+      "diagram": "graph",
+      "diagram_label": "HYBRID RAG · EVIDENCE GRAPH"
+    }
+  ],
+  "index_cards": [
+    {
+      "slug": "card-fabric-cnn",
+      "index": "03",
+      "cat": "COMPUTER VISION",
+      "name": "Fabric Defect CNN",
+      "tag": "THESIS",
+      "desc1": "Dual-branch CNN (Sobel edge + RGB) for fabric",
+      "desc2": "defect detection evaluated on AITEX dataset.",
+      "stack": "Python · TensorFlow · Dual-Branch CNN",
+      "url": "https://github.com/MahdiHbb1/fabric-cnn"
+    },
+    {
+      "slug": "card-signalrewind",
+      "index": "04",
+      "cat": "ANOMALY TRIAGE",
+      "name": "SignalRewind",
+      "tag": "STANFORD CIP X",
+      "desc1": "Deterministic + AI anomaly triage console with",
+      "desc2": "rollback & compaction memory architecture.",
+      "stack": "Python · AI Systems · Anomaly Detection",
+      "url": "https://github.com/MahdiHbb1/signalrewind"
+    },
+    {
+      "slug": "card-crypto",
+      "index": "05",
+      "cat": "SECURITY & CRYPTO",
+      "name": "Cryptanalysis & ML S-Box",
+      "tag": "RESEARCH",
+      "desc1": "Ciphertext-only classical cipher solver CLI &",
+      "desc2": "ML-based S-Box encryption evaluation suite.",
+      "stack": "Python · XGBoost · Classical Crypto",
+      "url": "https://github.com/MahdiHbb1/universal-cryptanalysis-engine"
+    },
+    {
+      "slug": "card-systems",
+      "index": "06",
+      "cat": "PRODUCTION SYSTEMS",
+      "name": "JKommerce & TikTok Studio",
+      "tag": "LIVE APPS",
+      "desc1": "Luxury batik storefront (janoerkoening.my.id)",
+      "desc2": "& multi-tenant AI video PWA (Supabase RLS).",
+      "stack": "React 18 · Next.js PWA · Supabase",
+      "url": "https://github.com/MahdiHbb1/JKommerce"
+    }
+  ],
+  "ctf_record": [
+    "NHNC 2026",
+    "TraceBash CTF 2026",
+    "Gemastik 2025",
+    "KTCG CTF 2026",
+    "GCW",
+    "TCP1P"
+  ],
+  "arsenal": [
+    {
+      "title": "01 / AI & RESEARCH",
+      "lines": [
+        "Python · TensorFlow · Dual-Branch CNN",
+        "Agentic AI · Hybrid RAG · Gemini API",
+        "XGBoost · Anomaly Triage · CV"
+      ]
+    },
+    {
+      "title": "02 / SECURITY & CRYPTO",
+      "lines": [
+        "Kali Linux · Burp Suite · Ghidra · radare2",
+        "GDB · pwntools · Hashcat · John",
+        "Classical & Modern Cryptanalysis"
+      ]
+    },
+    {
+      "title": "03 / FULL-STACK & SYSTEMS",
+      "lines": [
+        "TypeScript · Next.js 15 · React 18 / Vite",
+        "FastAPI · Go + MySQL · PHP · Express",
+        "Supabase RLS · Docker · GitHub Actions"
+      ]
+    }
+  ]
+}
